@@ -1,0 +1,37 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+
+const artigos = (await getCollection('artigos')).sort(
+	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+---
+
+<Layout title="Artigos Técnicos">
+	<div class="max-w-4xl mx-auto space-y-8">
+		<div class="space-y-2 border-b border-[#111827] pb-6">
+			<h1 class="text-3xl font-extrabold text-white">Artigos e Guias de Bancada</h1>
+			<p class="text-slate-400 text-sm sm:text-base">
+				Diagnóstico real de circuitos, manutenção eletrônica e fundamentos de programação sem enrolação teórica.
+			</p>
+		</div>
+
+		<div class="grid gap-6">
+			{artigos.map((artigo) => (
+				<a href={`/artigos/${artigo.slug}`} class="block bg-[#111827]/50 border border-[#111827] hover:border-[#38bdf8]/60 rounded-xl p-6 transition group">
+					<div class="flex items-center gap-3 text-xs font-mono text-[#38bdf8] mb-2">
+						<span>{artigo.data.category}</span>
+						<span class="text-slate-600">•</span>
+						<span class="text-slate-400">{artigo.data.readTime}</span>
+					</div>
+					<h2 class="text-xl font-bold text-white group-hover:text-[#38bdf8] transition mb-2">
+						{artigo.data.title}
+					</h2>
+					<p class="text-slate-400 text-sm leading-relaxed">
+						{artigo.data.description}
+					</p>
+				</a>
+			))}
+		</div>
+	</div>
+</Layout>

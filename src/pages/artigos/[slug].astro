@@ -1,0 +1,55 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+
+export async function getStaticPaths() {
+	const artigos = await getCollection('artigos');
+	return artigos.map((artigo) => ({
+		params: { slug: artigo.slug },
+		props: { artigo },
+	}));
+}
+
+const { artigo } = Astro.props;
+const { Content } = await artigo.render();
+---
+
+<Layout title={artigo.data.title}>
+	<article class="max-w-3xl mx-auto py-6 space-y-8">
+		<header class="space-y-4 border-b border-[#111827] pb-6">
+			<div class="flex items-center gap-3 text-xs font-mono text-[#38bdf8]">
+				<span class="bg-[#111827] px-2.5 py-1 rounded">{artigo.data.category}</span>
+				<span class="text-slate-500">•</span>
+				<span class="text-slate-400">{artigo.data.readTime}</span>
+			</div>
+			<h1 class="text-3xl sm:text-4xl font-extrabold text-white leading-tight">
+				{artigo.data.title}
+			</h1>
+			<p class="text-slate-400 text-base sm:text-lg leading-relaxed">
+				{artigo.data.description}
+			</p>
+		</header>
+
+		<div class="space-y-5 text-slate-300 leading-relaxed text-base
+			[&>h2]:text-2xl [&>h2]:font-bold [&>h2]:text-white [&>h2]:pt-6 [&>h2]:pb-1
+			[&>ul]:list-disc [&>ul]:pl-6 [&>ul]:space-y-2
+			[&>ol]:list-decimal [&>ol]:pl-6 [&>ol]:space-y-2
+			[&_strong]:text-white [&_strong]:font-semibold
+			[&_a]:text-[#38bdf8] [&_a]:underline [&_a]:hover:text-sky-300
+			[&_code]:font-mono [&_code]:text-sm [&_code]:bg-[#111827] [&_code]:text-[#38bdf8] [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded
+			[&>blockquote]:border-l-4 [&>blockquote]:border-[#38bdf8] [&>blockquote]:bg-[#111827]/60 [&>blockquote]:p-4 [&>blockquote]:rounded-r-lg [&>blockquote]:text-slate-200">
+			<Content />
+		</div>
+
+		<!-- Bloco de Conversão para a Ferramenta -->
+		<aside class="bg-[#111827] border border-slate-800 rounded-xl p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mt-10">
+			<div class="space-y-1">
+				<h3 class="text-lg font-bold text-white">Precisa calcular um resistor agora?</h3>
+				<p class="text-sm text-slate-400">Descubra o valor pelas faixas de cores e valide a potência segura para não queimar a placa.</p>
+			</div>
+			<a href="/calculadoras/resistor" class="shrink-0 bg-[#38bdf8] text-slate-950 font-semibold text-sm px-5 py-2.5 rounded-lg hover:bg-sky-400 transition">
+				Abrir Calculadora
+			</a>
+		</aside>
+	</article>
+</Layout>
