@@ -1,0 +1,16 @@
+---
+// Motivo de marca: resistor com código de cores (amarelo-violeta-vermelho-ouro = 4k7 padrão).
+interface Props {
+  class?: string;
+}
+const { class: className = '' } = Astro.props;
+---
+
+<svg class={className} viewBox="0 0 120 64" fill="none" aria-hidden="true" role="presentation">
+  <path d="M4 32 H28 M92 32 H116" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+  <rect x="28" y="20" width="64" height="24" rx="12" fill="#d9b382" stroke="#92600f" stroke-width="2"/>
+  <rect x="42" y="20" width="7" height="24" fill="#facc15"/>
+  <rect x="54" y="20" width="7" height="24" fill="#a855f7"/>
+  <rect x="66" y="20" width="7" height="24" fill="#dc2626"/>
+  <rect x="78" y="20" width="7" height="24" fill="#d4af37"/>
+</svg>

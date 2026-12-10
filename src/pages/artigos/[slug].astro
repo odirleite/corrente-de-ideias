@@ -1,9 +1,10 @@
 ---
 import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
 
 export async function getStaticPaths() {
-	const artigos = await getCollection('artigos');
+	const artigos = await getCollection('artigos', ({ data }) => !data.draft);
 	return artigos.map((artigo) => ({
 		params: { slug: artigo.slug },
 		props: { artigo },
@@ -11,45 +12,170 @@ export async function getStaticPaths() {
 }
 
 const { artigo } = Astro.props;
-const { Content } = await artigo.render();
+const { Content, headings } = await artigo.render();
+const toc = headings.filter((h) => h.depth === 2);
+
+const dateLabel = new Intl.DateTimeFormat('pt-BR', {
+	day: '2-digit',
+	month: 'short',
+	year: 'numeric',
+	timeZone: 'UTC',
+}).format(artigo.data.pubDate);
+
+const authorInitials = artigo.data.author
+	.split(/\s+/)
+	.map((part) => part[0])
+	.slice(0, 2)
+	.join('')
+	.toUpperCase();
+
+const todosArtigos = (
+	await getCollection('artigos', ({ data }) => !data.draft && data.title !== artigo.data.title)
+).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const relacionados = [
+	...todosArtigos.filter((a) => a.data.category === artigo.data.category),
+	...todosArtigos.filter((a) => a.data.category !== artigo.data.category),
+].slice(0, 3);
+
+const jsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'TechArticle',
+	headline: artigo.data.title,
+	description: artigo.data.description,
+	datePublished: artigo.data.pubDate.toISOString(),
+	author: { '@type': 'Person', name: artigo.data.author },
+	inLanguage: 'pt-BR',
+};
 ---
 
-<Layout title={artigo.data.title}>
-	<article class="max-w-3xl mx-auto py-6 space-y-8">
-		<header class="space-y-4 border-b border-[#111827] pb-6">
-			<div class="flex items-center gap-3 text-xs font-mono text-[#38bdf8]">
-				<span class="bg-[#111827] px-2.5 py-1 rounded">{artigo.data.category}</span>
-				<span class="text-slate-500">•</span>
+<Layout title={artigo.data.title} description={artigo.data.description} ogType="article">
+	<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+	<div id="reading-progress" class="fixed top-0 left-0 h-1 bg-accent w-0 z-[60]" aria-hidden="true"></div>
+
+	<article class="max-w-6xl mx-auto">
+		<!-- Cabeçalho do artigo -->
+		<header class="space-y-5 border-b border-edge pb-8 max-w-3xl">
+			<div class="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs font-mono">
+				<span class="bg-panel border border-edge px-2.5 py-1 rounded text-accent">{artigo.data.category}</span>
+				<span class="text-slate-500" aria-hidden="true">•</span>
+				<time datetime={artigo.data.pubDate.toISOString()} class="text-slate-400">{dateLabel}</time>
+				<span class="text-slate-500" aria-hidden="true">•</span>
 				<span class="text-slate-400">{artigo.data.readTime}</span>
+				<span class="text-slate-500" aria-hidden="true">•</span>
+				<span class="text-slate-400">por {artigo.data.author}</span>
 			</div>
-			<h1 class="text-3xl sm:text-4xl font-extrabold text-white leading-tight">
+			<h1 class="text-3xl sm:text-4xl xl:text-[2.75rem] font-extrabold text-white leading-tight tracking-tight">
 				{artigo.data.title}
 			</h1>
 			<p class="text-slate-400 text-base sm:text-lg leading-relaxed">
 				{artigo.data.description}
 			</p>
+			{artigo.data.tags && artigo.data.tags.length > 0 && (
+				<ul class="flex flex-wrap gap-2" aria-label="Tags do artigo">
+					{artigo.data.tags.map((tag) => (
+						<li class="text-[11px] font-mono text-slate-400 border border-edge rounded-full px-2.5 py-1">#{tag}</li>
+					))}
+				</ul>
+			)}
 		</header>
 
-		<div class="space-y-5 text-slate-300 leading-relaxed text-base
-			[&>h2]:text-2xl [&>h2]:font-bold [&>h2]:text-white [&>h2]:pt-6 [&>h2]:pb-1
-			[&>ul]:list-disc [&>ul]:pl-6 [&>ul]:space-y-2
-			[&>ol]:list-decimal [&>ol]:pl-6 [&>ol]:space-y-2
-			[&_strong]:text-white [&_strong]:font-semibold
-			[&_a]:text-[#38bdf8] [&_a]:underline [&_a]:hover:text-sky-300
-			[&_code]:font-mono [&_code]:text-sm [&_code]:bg-[#111827] [&_code]:text-[#38bdf8] [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded
-			[&>blockquote]:border-l-4 [&>blockquote]:border-[#38bdf8] [&>blockquote]:bg-[#111827]/60 [&>blockquote]:p-4 [&>blockquote]:rounded-r-lg [&>blockquote]:text-slate-200">
-			<Content />
+		<div class="grid lg:grid-cols-[minmax(0,1fr)_250px] gap-10 py-10 items-start">
+			<!-- Conteúdo -->
+			<div class="min-w-0 order-2 lg:order-1 space-y-10">
+				{artigo.data.takeaways && artigo.data.takeaways.length > 0 && (
+					<aside class="bg-panel/60 border border-edge border-l-4 border-l-accent rounded-r-xl p-5 sm:p-6" aria-label="Resumo de bancada">
+						<h2 class="text-[11px] font-mono uppercase tracking-wider text-accent mb-3">Resumo de bancada — 30 segundos</h2>
+						<ul class="list-disc pl-5 space-y-2 text-sm sm:text-[15px] text-slate-200 leading-relaxed">
+							{artigo.data.takeaways.map((item) => <li>{item}</li>)}
+						</ul>
+					</aside>
+				)}
+
+				<div
+					class="text-slate-300 leading-[1.85] text-base sm:text-[1.05rem] space-y-6
+						[&>h2]:text-2xl [&>h2]:font-bold [&>h2]:text-white [&>h2]:pt-6 [&>h2]:pb-1 [&>h2]:leading-snug
+						[&>h3]:text-xl [&>h3]:font-bold [&>h3]:text-white [&>h3]:pt-4 [&>h3]:leading-snug
+						[&>ul]:list-disc [&>ul]:pl-6 [&>ul]:space-y-2
+						[&>ol]:list-decimal [&>ol]:pl-6 [&>ol]:space-y-2
+						[&_strong]:text-white [&_strong]:font-semibold
+						[&_a]:text-accent [&_a]:underline [&_a]:underline-offset-2 [&_a]:hover:text-sky-300
+						[&_code]:font-mono [&_code]:text-[0.92em] [&_code]:bg-panel [&_code]:text-codeblue [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded
+						[&>pre]:bg-ink [&>pre]:border [&>pre]:border-edge [&>pre]:rounded-xl [&>pre]:p-5 [&>pre]:overflow-x-auto [&>pre]:font-mono [&>pre]:text-sm [&>pre]:leading-relaxed [&>pre]:text-slate-100
+						[&_pre_code]:bg-transparent [&_pre_code]:p-0 [&_pre_code]:text-inherit
+						[&>blockquote]:border-l-4 [&>blockquote]:border-accent [&>blockquote]:bg-panel/60 [&>blockquote]:p-5 [&>blockquote]:rounded-r-lg [&>blockquote]:text-slate-200
+						[&>hr]:border-edge
+						[&>img]:rounded-xl [&>img]:border [&>img]:border-edge
+						[&_table]:w-full [&_table]:text-sm
+						[&_th]:text-left [&_th]:text-white [&_th]:border-b [&_th]:border-edge [&_th]:px-3 [&_th]:py-2
+						[&_td]:border-b [&_td]:border-edge/60 [&_td]:px-3 [&_td]:py-2"
+				>
+					<Content />
+				</div>
+
+				<!-- Bloco de conversão para a ferramenta (mantido do layout anterior) -->
+				<aside class="bg-panel border border-edge rounded-xl p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+					<div class="space-y-1">
+						<h3 class="text-lg font-bold text-white">Precisa calcular um resistor agora?</h3>
+						<p class="text-sm text-slate-400">Descubra o valor pelas faixas de cores e valide a potência segura para não queimar a placa.</p>
+					</div>
+					<a href="/calculadoras/resistor" class="shrink-0 bg-brandamber text-ink font-bold text-sm px-5 py-2.5 rounded-lg hover:bg-sky-400 transition">
+						Abrir Calculadora
+					</a>
+				</aside>
+
+				<!-- Autor -->
+				<aside class="border border-edge rounded-xl p-6 flex flex-col sm:flex-row gap-5 items-start" aria-label="Sobre o autor">
+					<div class="w-14 h-14 shrink-0 rounded-full bg-accent text-ink grid place-items-center text-lg font-extrabold" aria-hidden="true">
+						{authorInitials}
+					</div>
+					<div class="space-y-1.5">
+						<p class="text-[11px] font-mono uppercase tracking-wider text-slate-500">Escrito por</p>
+						<p class="font-bold text-white">{artigo.data.author}</p>
+						<p class="text-sm text-slate-400 leading-relaxed">
+							Técnico de bancada com mais de 20 anos de experiência em manutenção de equipamentos e análise de circuitos. Guias diretos, sem achismo.
+						</p>
+					</div>
+				</aside>
+			</div>
+
+			<!-- Sumário -->
+			{toc.length > 1 && (
+				<nav class="order-1 lg:order-2 lg:sticky lg:top-24 bg-panel/60 border border-edge rounded-xl p-5" aria-label="Neste guia">
+					<h2 class="text-[11px] font-mono uppercase tracking-wider text-accent mb-3">Neste guia</h2>
+					<ul class="space-y-2.5">
+						{toc.map((heading) => (
+							<li>
+								<a href={`#${heading.slug}`} class="text-sm text-slate-400 hover:text-accent transition leading-snug block">
+									{heading.text}
+								</a>
+							</li>
+						))}
+					</ul>
+				</nav>
+			)}
 		</div>
 
-		<!-- Bloco de Conversão para a Ferramenta -->
-		<aside class="bg-[#111827] border border-slate-800 rounded-xl p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mt-10">
-			<div class="space-y-1">
-				<h3 class="text-lg font-bold text-white">Precisa calcular um resistor agora?</h3>
-				<p class="text-sm text-slate-400">Descubra o valor pelas faixas de cores e valide a potência segura para não queimar a placa.</p>
-			</div>
-			<a href="/calculadoras/resistor" class="shrink-0 bg-[#38bdf8] text-slate-950 font-semibold text-sm px-5 py-2.5 rounded-lg hover:bg-sky-400 transition">
-				Abrir Calculadora
-			</a>
-		</aside>
+		{relacionados.length > 0 && (
+			<section class="border-t border-edge pt-10 space-y-6" aria-label="Artigos relacionados">
+				<h2 class="text-xl sm:text-2xl font-extrabold text-white">Continue na bancada</h2>
+				<div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+					{relacionados.map((relacionado) => <ArticleCard artigo={relacionado} />)}
+				</div>
+			</section>
+		)}
 	</article>
+
+	<script>
+		const progress = document.querySelector('#reading-progress');
+		if (progress instanceof HTMLElement) {
+			const onScroll = () => {
+				const scrollTop = window.scrollY;
+				const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+				const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+				progress.style.width = `${pct}%`;
+			};
+			window.addEventListener('scroll', onScroll, { passive: true });
+			onScroll();
+		}
+	</script>
 </Layout>

@@ -1,55 +1,122 @@
 ---
+import Logo from '../components/Logo.astro';
+
 interface Props {
 	title: string;
+	description?: string;
+	ogType?: 'website' | 'article';
 }
 
-const { title } = Astro.props;
+const {
+	title,
+	description = 'Corrente de Ideias — eletrônica de bancada sem achismo: guias de diagnóstico, manutenção de equipamentos e calculadoras de bancada, de técnico para técnico.',
+	ogType = 'website',
+} = Astro.props;
+
+const siteBase = Astro.site?.href.replace(/\/$/, '');
+const canonical = siteBase ? new URL(Astro.url.pathname, siteBase).href : undefined;
+const ogImage = siteBase ? new URL('/og.svg', siteBase).href : undefined;
+
+const pathname = Astro.url.pathname;
+const navLink = (href: string) =>
+	href === '/' ? pathname === '/' : pathname.startsWith(href);
+const navItems = [
+	{ href: '/', label: 'Início' },
+	{ href: '/artigos', label: 'Artigos' },
+	{ href: '/calculadoras/resistor', label: 'Calculadoras' },
+];
 ---
 
 <!doctype html>
 <html lang="pt-BR">
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="description" content="Corrente de Ideias - Eletrônica, programação e utilitários de bancada." />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content={description} />
+		<meta name="theme-color" content="#0A1413" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<title>{title} | Corrente de Ideias</title>
+
+		{canonical && <link rel="canonical" href={canonical} />}
+		<meta property="og:type" content={ogType} />
+		<meta property="og:title" content={`${title} | Corrente de Ideias`} />
+		<meta property="og:description" content={description} />
+		<meta property="og:locale" content="pt_BR" />
+		{canonical && <meta property="og:url" content={canonical} />}
+		{ogImage && <meta property="og:image" content={ogImage} />}
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={`${title} | Corrente de Ideias`} />
+		<meta name="twitter:description" content={description} />
+		{ogImage && <meta name="twitter:image" content={ogImage} />}
+		<link rel="alternate" type="application/rss+xml" title="Corrente de Ideias" href="/rss.xml" />
+
 		<link rel="preconnect" href="https://fonts.googleapis.com">
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-		<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+		<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 	</head>
-	<body class="bg-[#090d16] text-slate-100 font-sans min-h-screen flex flex-col antialiased">
-		<header class="border-b border-[#111827]/80 bg-[#090d16]/90 backdrop-blur sticky top-0 z-50">
-			<div class="max-w-6xl mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center gap-4">
-				<a href="/" class="flex items-center gap-2 text-xl font-bold text-[#38bdf8] hover:opacity-90 transition">
-					<svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 animate-pulse" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
-					</svg>
-					Corrente de Ideias
-				</a>
-				<nav class="flex gap-6 text-sm text-slate-400 font-medium">
-					<a href="/" class="hover:text-[#38bdf8] transition">Início</a>
-					<a href="/artigos" class="hover:text-[#38bdf8] transition">Artigos</a>
-					<a href="/calculadoras/resistor" class="text-[#38bdf8] transition">Calculadoras</a>
+	<body class="bg-ink text-slate-100 font-sans min-h-screen flex flex-col antialiased">
+		<header class="border-b border-edge/80 bg-ink/90 backdrop-blur sticky top-0 z-50">
+			<div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
+				<Logo />
+				<nav class="flex items-center gap-4 sm:gap-6 text-sm font-medium" aria-label="Navegação principal">
+					{navItems.map((item) => (
+						<a
+							href={item.href}
+							aria-current={navLink(item.href) ? 'page' : undefined}
+							class={`${item.href === '/' ? 'hidden sm:inline' : 'inline'} ${navLink(item.href)
+								? 'text-accent font-semibold'
+								: 'text-slate-400 hover:text-white transition'}`}
+						>
+							{item.label}
+						</a>
+					))}
 				</nav>
 			</div>
 		</header>
 
-		<main class="flex-grow max-w-6xl w-full mx-auto px-4 py-8">
+		<main class="flex-grow w-full max-w-6xl mx-auto px-4 py-8 sm:py-12">
 			<slot />
 		</main>
 
-		<footer class="border-t border-[#111827] bg-[#090d16] py-8 text-center text-xs text-slate-600">
-			<p>© {new Date().getFullYear()} Corrente de Ideias. Feito de técnico para técnico.</p>
+		<footer class="border-t border-edge bg-ink">
+			<div class="max-w-6xl mx-auto px-4 py-10 flex flex-col gap-8">
+				<div class="flex flex-col sm:flex-row sm:items-start justify-between gap-6">
+					<div class="space-y-3 max-w-sm">
+						<Logo />
+						<p class="text-sm text-slate-400 leading-relaxed">
+							Eletrônica de bancada sem achismo — diagnóstico, manutenção e cálculo direto ao ponto, de técnico para técnico.
+						</p>
+					</div>
+					<nav class="flex flex-col gap-2 text-sm" aria-label="Mapa do site">
+						<a href="/artigos" class="text-slate-400 hover:text-accent transition w-fit">Guias de bancada</a>
+						<a href="/calculadoras/resistor" class="text-slate-400 hover:text-accent transition w-fit">Calculadora de resistores</a>
+						<a href="/rss.xml" class="text-slate-400 hover:text-accent transition w-fit">Feed RSS</a>
+					</nav>
+				</div>
+				<div class="border-t border-edge/70 pt-5 flex flex-col sm:flex-row gap-2 justify-between text-xs text-slate-500">
+					<p>© {new Date().getFullYear()} Corrente de Ideias. Todos os direitos reservados.</p>
+					<p>Feito de técnico para técnico.</p>
+				</div>
+			</div>
 		</footer>
 	</body>
 </html>
 
 <style is:global>
-	:root {
-		font-family: 'Plus Jakarta Sans', sans-serif;
+	html {
+		scroll-behavior: smooth;
 	}
-	code, pre, .font-mono {
-		font-family: 'Fira Code', monospace;
+	@media (prefers-reduced-motion: reduce) {
+		html {
+			scroll-behavior: auto;
+		}
+	}
+	::selection {
+		background: #F0A92E;
+		color: #0A1413;
+	}
+	:focus-visible {
+		outline: 2px solid #F0A92E;
+		outline-offset: 2px;
 	}
 </style>

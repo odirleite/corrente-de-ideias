@@ -8,6 +8,12 @@ const artigosCollection = defineCollection({
 		pubDate: z.coerce.date(),
 		category: z.string(),
 		readTime: z.string(),
+		// Campos do redesenho (backup pré-redesign: e6fdb64)
+		author: z.string().default('Odirlei'),
+		tags: z.array(z.string()).optional(),
+		cover: z.string().optional(),
+		draft: z.boolean().default(false),
+		takeaways: z.array(z.string()).optional(),
 	}),
 });
 

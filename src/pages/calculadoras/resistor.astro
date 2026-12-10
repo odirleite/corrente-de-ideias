@@ -1,91 +1,111 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import ResistorMotif from '../../components/ResistorMotif.astro';
 ---
 
-<Layout title="Calculadora de Código de Cores de Resistores e Potência">
+<Layout
+	title="Calculadora de Código de Cores de Resistores e Potência"
+	description="Selecione as faixas de cores do resistor para obter resistência, tolerância e potência dissipada com margem segura para não queimar o componente."
+>
 	<div class="max-w-5xl mx-auto space-y-6">
 		<div class="space-y-2">
-			<h1 class="text-3xl font-extrabold text-[#38bdf8] tracking-tight">Calculadora de Código de Cores de Resistores</h1>
-			<p class="text-slate-400 max-w-2xl text-sm sm:text-base">Selecione as faixas de cores do resistor para obter sua resistência e calcule a potência com segurança para não queimar componentes na sua bancada.</p>
+			<p class="text-[11px] font-mono uppercase tracking-wider text-brandamber">Ferramenta de bancada</p>
+			<h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Calculadora de código de cores de resistores</h1>
+			<p class="text-slate-400 max-w-2xl text-sm sm:text-base leading-relaxed">Selecione as faixas de cores do resistor para obter sua resistência e calcule a potência com segurança para não queimar componentes na sua bancada.</p>
 		</div>
 
 		<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 			<!-- Painel de Seleção -->
-			<div class="lg:col-span-7 bg-[#111827]/60 border border-[#111827] rounded-xl p-6 space-y-6">
+			<div class="lg:col-span-7 bg-panel/60 border border-edge rounded-xl p-6 space-y-6">
 				<div class="grid grid-cols-2 gap-4">
 					<div>
-						<label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Número de Faixas</label>
-						<select id="band-count" class="w-full bg-[#090d16] border border-slate-800 rounded-lg px-3 py-2 text-sm text-slate-200 focus:border-[#38bdf8] focus:ring-1 focus:ring-[#38bdf8] outline-none">
+						<label for="band-count" class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Número de Faixas</label>
+						<select id="band-count" class="w-full bg-ink border border-edge rounded-lg px-3 py-2.5 text-sm text-slate-200 focus:border-accent focus:ring-1 focus:ring-accent outline-none">
 							<option value="4">4 Faixas</option>
 							<option value="5">5 Faixas</option>
 						</select>
 					</div>
 					<div>
-						<label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Tolerância</label>
-						<select id="tolerance" class="w-full bg-[#090d16] border border-slate-800 rounded-lg px-3 py-2 text-sm text-slate-200 focus:border-[#38bdf8] focus:ring-1 focus:ring-[#38bdf8] outline-none"></select>
+						<label for="tolerance" class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Tolerância</label>
+						<select id="tolerance" class="w-full bg-ink border border-edge rounded-lg px-3 py-2.5 text-sm text-slate-200 focus:border-accent focus:ring-1 focus:ring-accent outline-none"></select>
 					</div>
 				</div>
 
 				<div class="space-y-4">
-					<h3 class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Faixas de Cores</h3>
+					<div class="flex flex-wrap items-center gap-2">
+						<h2 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mr-1">Faixas de Cores</h2>
+						<button type="button" id="preset-330" class="text-xs font-mono border border-edge rounded-full px-3 py-1.5 text-slate-300 hover:border-accent hover:text-accent transition">
+							Ex.: 330 Ω × 12 V (do guia)
+						</button>
+						<button type="button" id="preset-4k7" class="text-xs font-mono border border-edge rounded-full px-3 py-1.5 text-slate-300 hover:border-accent hover:text-accent transition">
+							Ex.: 4,7 kΩ padrão
+						</button>
+					</div>
 					<div id="bands-selectors" class="space-y-3"></div>
+					<p id="selection-summary" class="text-xs font-mono text-slate-400 min-h-5" aria-live="polite"></p>
 				</div>
 
-				<div class="border-t border-slate-800/80 pt-6 space-y-4">
-					<h3 class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Cálculo de Dissipação (Bancada)</h3>
-					<div class="grid grid-cols-2 gap-4">
+				<div class="border-t border-edge pt-6 space-y-4">
+					<h2 class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Cálculo de Dissipação (Bancada)</h2>
+					<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 						<div>
-							<label class="block text-sm text-slate-300 mb-1">Tensão no Resistor (V)</label>
-							<input type="number" id="voltage" step="any" placeholder="Ex: 12" class="w-full bg-[#090d16] border border-slate-800 rounded-lg px-3 py-2 text-sm text-slate-200 focus:border-[#38bdf8] outline-none" />
+							<label for="voltage" class="block text-sm text-slate-300 mb-1.5">Tensão no resistor (V)</label>
+							<input type="number" id="voltage" step="any" min="0" placeholder="Ex.: 12" class="w-full bg-ink border border-edge rounded-lg px-3 py-2.5 text-sm text-slate-200 focus:border-accent outline-none" />
 						</div>
 						<div>
-							<label class="block text-sm text-slate-300 mb-1">Corrente (mA)</label>
-							<input type="number" id="current" step="any" placeholder="Ex: 20" class="w-full bg-[#090d16] border border-slate-800 rounded-lg px-3 py-2 text-sm text-slate-200 focus:border-[#38bdf8] outline-none" />
+							<label for="current" class="block text-sm text-slate-300 mb-1.5">Corrente (mA)</label>
+							<input type="number" id="current" step="any" min="0" placeholder="Ex.: 20" class="w-full bg-ink border border-edge rounded-lg px-3 py-2.5 text-sm text-slate-200 focus:border-accent outline-none" />
 						</div>
 					</div>
+					<p class="text-xs text-slate-500 leading-relaxed">
+						Preencha tensão <em>ou</em> corrente. Se preencher os dois, os valores são conferidos um contra o outro e qualquer divergência é avisada.
+					</p>
 				</div>
 			</div>
 
 			<!-- Painel de Resultados -->
 			<div class="lg:col-span-5 space-y-6">
-				<div class="bg-[#111827] border border-[#111827] rounded-xl p-6 flex flex-col items-center justify-center relative overflow-hidden min-h-[300px]">
-					<div class="absolute inset-0 bg-gradient-to-b from-[#38bdf8]/5 to-transparent pointer-events-none"></div>
-					
+				<div class="bg-panel border border-edge rounded-xl p-6 flex flex-col items-center justify-center relative overflow-hidden min-h-[300px]">
+					<div class="absolute inset-0 bg-gradient-to-b from-accent/5 to-transparent pointer-events-none" aria-hidden="true"></div>
+
 					<!-- Representação visual do Resistor -->
-					<div class="relative flex items-center justify-center w-full h-16 mb-8">
+					<div class="relative flex items-center justify-center w-full h-16 mb-8" aria-hidden="true">
 						<div class="absolute w-full h-1.5 bg-slate-500 rounded"></div>
-						<div class="relative w-40 h-8 bg-[#d97706]/20 border-2 border-amber-900 rounded-full flex justify-between px-4 items-center">
-							<div id="res-band-1" class="w-2.5 h-7 bg-transparent rounded-sm"></div>
-							<div id="res-band-2" class="w-2.5 h-7 bg-transparent rounded-sm"></div>
-							<div id="res-band-3" class="w-2.5 h-7 bg-transparent rounded-sm"></div>
-							<div id="res-band-4" class="w-2.5 h-7 bg-transparent rounded-sm"></div>
-							<div id="res-band-5" class="w-2.5 h-7 bg-transparent rounded-sm"></div>
+						<div class="relative w-56 max-w-[70%] h-11 bg-[#d97706]/20 border-2 border-amber-900 rounded-full flex justify-between px-5 items-center">
+							<div id="res-band-1" class="w-3 h-10 bg-transparent rounded-sm"></div>
+							<div id="res-band-2" class="w-3 h-10 bg-transparent rounded-sm"></div>
+							<div id="res-band-3" class="w-3 h-10 bg-transparent rounded-sm"></div>
+							<div id="res-band-4" class="w-3 h-10 bg-transparent rounded-sm"></div>
+							<div id="res-band-5" class="w-3 h-10 bg-transparent rounded-sm"></div>
 						</div>
 					</div>
 
 					<div class="text-center space-y-2">
-						<div id="result-value" class="text-3xl font-bold font-mono text-slate-100">-- Ω</div>
-						<div id="result-power" class="text-lg font-mono text-[#38bdf8] font-semibold">-- W</div>
+						<div id="result-value" class="text-3xl sm:text-4xl font-bold font-mono text-slate-100">-- Ω</div>
+						<div id="result-power" class="text-lg font-mono text-accent font-semibold">-- W</div>
 					</div>
 				</div>
 
-				<div id="alert-card" class="hidden rounded-xl border p-4 space-y-2 text-sm">
-					<h4 id="alert-title" class="font-bold flex items-center gap-2"></h4>
-					<p id="alert-desc" class="text-slate-300"></p>
+				<div id="alert-card" class="hidden rounded-xl border p-4 space-y-2 text-sm" role="status">
+					<h3 id="alert-title" class="font-bold flex items-center gap-2"></h3>
+					<p id="alert-desc" class="text-slate-300 leading-relaxed"></p>
 				</div>
 			</div>
 		</div>
 
 		<!-- Âncora para o Artigo Relacionado -->
-		<section class="bg-[#111827]/30 border border-[#111827]/50 rounded-xl p-6">
-			<h2 class="text-lg font-semibold text-slate-200 mb-2">Está tentando descobrir por que o resistor queimou?</h2>
-			<p class="text-slate-400 text-sm mb-4">Errar o cálculo de dissipação é o maior motivo de retorno de equipamentos. Escrevemos um guia técnico completo sobre como diagnosticar e substituir resistores direto na bancada.</p>
-			<a href="/artigos/resistor-queimado-potencia" class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#38bdf8] hover:underline">
-				Ler o guia completo de substituição
-				<svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-					<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-				</svg>
-			</a>
+		<section class="bg-panel/40 border border-edge rounded-xl p-6">
+			<div class="flex flex-col sm:flex-row gap-5 items-start">
+				<ResistorMotif class="w-32 shrink-0 hidden sm:block" />
+				<div>
+					<h2 class="text-lg font-semibold text-slate-200 mb-2">Está tentando descobrir por que o resistor queimou?</h2>
+					<p class="text-slate-400 text-sm leading-relaxed mb-4">Errar o cálculo de dissipação é o maior motivo de retorno de equipamentos. Escrevemos um guia técnico completo sobre como diagnosticar e substituir resistores direto na bancada.</p>
+					<a href="/artigos/resistor-queimado-potencia" class="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline">
+						Ler o guia completo de substituição
+						<span aria-hidden="true">→</span>
+					</a>
+				</div>
+			</div>
 		</section>
 	</div>
 
@@ -108,25 +128,29 @@ import Layout from '../../layouts/Layout.astro';
 		const bandCountSelect = document.getElementById('band-count') as HTMLSelectElement;
 		const toleranceSelect = document.getElementById('tolerance') as HTMLSelectElement;
 		const selectorsContainer = document.getElementById('bands-selectors') as HTMLDivElement;
+		const selectionSummary = document.getElementById('selection-summary') as HTMLParagraphElement;
 
 		function setupSelectors() {
 			const count = parseInt(bandCountSelect.value);
 			selectorsContainer.innerHTML = '';
-			
+
 			// Popula as opções de tolerância
-			toleranceSelect.innerHTML = colors.filter(c => c.tol !== undefined).map(c => 
+			toleranceSelect.innerHTML = colors.filter(c => c.tol !== undefined).map(c =>
 				`<option value="${c.tol}" data-color="${c.color}">${c.name} (±${c.tol}%)</option>`
 			).join('');
 			toleranceSelect.value = count === 4 ? "5" : "1"; // Default Ouro (4 faixas) ou Marrom (5 faixas)
 
-			const bands = count === 4 
-				? ['1ª Faixa (Dezena)', '2ª Faixa (Unidade)', 'Multiplicador'] 
+			const bands = count === 4
+				? ['1ª Faixa (Dezena)', '2ª Faixa (Unidade)', 'Multiplicador']
 				: ['1ª Faixa (Centena)', '2ª Faixa (Dezena)', '3ª Faixa (Unidade)', 'Multiplicador'];
 
 			bands.forEach((bandName, i) => {
-				const filteredColors = i < (count - 2) 
-					? colors.filter(c => c.val >= 0) 
-					: colors;
+				// A 1ª faixa nunca é preta: o primeiro algarismo significativo não pode ser zero.
+				const filteredColors = i === 0
+					? colors.filter(c => c.val > 0)
+					: i < (count - 2)
+						? colors.filter(c => c.val >= 0)
+						: colors;
 
 				const label = document.createElement('label');
 				label.className = 'block text-xs text-slate-400 mt-2 font-medium';
@@ -134,11 +158,13 @@ import Layout from '../../layouts/Layout.astro';
 
 				const container = document.createElement('div');
 				container.className = 'flex flex-wrap gap-2 mt-1';
+				container.setAttribute('role', 'group');
+				container.setAttribute('aria-label', bandName);
 
 				filteredColors.forEach((c) => {
 					const btn = document.createElement('button');
 					btn.type = 'button';
-					btn.className = 'band-btn w-8 h-8 rounded-full border border-slate-700/60 transition transform hover:scale-110 active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#38bdf8] flex items-center justify-center text-[10px] font-bold shadow-sm';
+					btn.className = 'band-btn w-11 h-11 rounded-full border border-slate-700/60 transition transform hover:scale-110 active:scale-95 focus:outline-none focus:ring-2 focus:ring-accent flex items-center justify-center shadow-sm';
 					btn.style.backgroundColor = c.color;
 					btn.style.color = c.text;
 					btn.dataset.band = i.toString();
@@ -146,21 +172,29 @@ import Layout from '../../layouts/Layout.astro';
 					btn.dataset.colorName = c.name;
 					btn.dataset.colorHex = c.color;
 					btn.title = `${c.name} (${i < (count - 2) ? c.val : 'x' + c.mult})`;
-					
+					btn.setAttribute('aria-label', i < (count - 2) ? `${c.name}, algarismo ${c.val}` : `${c.name}, multiplicador ×${c.mult}`);
+					btn.setAttribute('aria-pressed', 'false');
+
 					// Default selects
-					if (i === 0 && c.val === 4) btn.classList.add('selected', 'ring-2', 'ring-[#38bdf8]'); // Amarelo
-					if (i === 1 && c.val === 7) btn.classList.add('selected', 'ring-2', 'ring-[#38bdf8]'); // Violeta
-					if (count === 5 && i === 2 && c.val === 0) btn.classList.add('selected', 'ring-2', 'ring-[#38bdf8]'); // Preto
-					if (i === (count - 2) && c.mult === 100) btn.classList.add('selected', 'ring-2', 'ring-[#38bdf8]'); // Vermelho
+					if (i === 0 && c.val === 4) btn.classList.add('selected', 'ring-2', 'ring-accent'); // Amarelo
+					if (i === 1 && c.val === 7) btn.classList.add('selected', 'ring-2', 'ring-accent'); // Violeta
+					if (count === 5 && i === 2 && c.val === 0) btn.classList.add('selected', 'ring-2', 'ring-accent'); // Preto
+					if (i === (count - 2) && c.mult === 100) btn.classList.add('selected', 'ring-2', 'ring-accent'); // Vermelho
 
 					btn.addEventListener('click', () => {
-						container.querySelectorAll('.band-btn').forEach(b => b.classList.remove('selected', 'ring-2', 'ring-[#38bdf8]'));
-						btn.classList.add('selected', 'ring-2', 'ring-[#38bdf8]');
+						container.querySelectorAll('.band-btn').forEach(b => {
+							b.classList.remove('selected', 'ring-2', 'ring-accent');
+							b.setAttribute('aria-pressed', 'false');
+						});
+						btn.classList.add('selected', 'ring-2', 'ring-accent');
+						btn.setAttribute('aria-pressed', 'true');
 						calculate();
 					});
 
 					container.appendChild(btn);
 				});
+
+				container.querySelectorAll('.band-btn.selected').forEach(b => b.setAttribute('aria-pressed', 'true'));
 
 				selectorsContainer.appendChild(label);
 				selectorsContainer.appendChild(container);
@@ -173,12 +207,14 @@ import Layout from '../../layouts/Layout.astro';
 			const count = parseInt(bandCountSelect.value);
 			let valueStr = '';
 			let multiplier = 1;
+			const selectedNames: string[] = [];
 
 			for (let i = 0; i < (count - 1); i++) {
 				const selected = selectorsContainer.querySelector(`.band-btn[data-band="${i}"].selected`) as HTMLButtonElement;
 				if (!selected) return;
-				
+
 				const rawVal = parseFloat(selected.dataset.value || '0');
+				selectedNames.push(selected.dataset.colorName || '');
 				const bandVisual = document.getElementById(`res-band-${i+1}`) as HTMLDivElement;
 				if (bandVisual) bandVisual.style.backgroundColor = selected.dataset.colorHex || 'transparent';
 
@@ -193,17 +229,32 @@ import Layout from '../../layouts/Layout.astro';
 			const tolOpt = toleranceSelect.options[toleranceSelect.selectedIndex];
 			const tolColor = tolOpt ? tolOpt.getAttribute('data-color') : '#D4AF37';
 			const bandTolVisual = document.getElementById(`res-band-5`) as HTMLDivElement;
+			const band4Visual = document.getElementById(`res-band-4`) as HTMLDivElement;
 			if (bandTolVisual) {
-				bandTolVisual.style.backgroundColor = count === 4 ? 'transparent' : tolColor || 'transparent';
-				const resBand4 = document.getElementById(`res-band-4`) as HTMLDivElement;
-				if (resBand4 && count === 4) resBand4.style.backgroundColor = tolColor || 'transparent';
+				// No modo 4 faixas a 5ª faixa some do desenho (não "dança" entre modos).
+				bandTolVisual.classList.toggle('hidden', count === 4);
+				bandTolVisual.style.backgroundColor = tolColor || 'transparent';
 			}
+			if (band4Visual && count === 4) band4Visual.style.backgroundColor = tolColor || 'transparent';
 
 			const ohms = parseFloat(valueStr) * multiplier;
-			let formattedOhms = ohms >= 1000000 
-				? (ohms / 1000000).toFixed(1).replace('.0', '') + ' MΩ' 
-				: ohms >= 1000 
-					? (ohms / 1000).toFixed(1).replace('.0', '') + ' kΩ' 
+
+			// Guarda: 1ª faixa nunca é zero, mas nunca divida por zero.
+			if (!Number.isFinite(ohms) || ohms <= 0) {
+				document.getElementById('result-value')!.textContent = '-- Ω';
+				document.getElementById('result-power')!.textContent = '-- W';
+				document.getElementById('alert-card')!.classList.add('hidden');
+				selectionSummary.textContent = 'Selecione as faixas para calcular.';
+				return;
+			}
+
+			const tolText = tolOpt ? tolOpt.textContent.trim() : '';
+			selectionSummary.textContent = `${selectedNames.join(' › ')} · Tolerância: ${tolText}`;
+
+			let formattedOhms = ohms >= 1000000
+				? (ohms / 1000000).toFixed(1).replace('.0', '') + ' MΩ'
+				: ohms >= 1000
+					? (ohms / 1000).toFixed(1).replace('.0', '') + ' kΩ'
 					: ohms + ' Ω';
 
 			const tolVal = toleranceSelect.value;
@@ -212,40 +263,65 @@ import Layout from '../../layouts/Layout.astro';
 			calculatePower(ohms);
 		}
 
+		const POWER_LABELS: Record<number, string> = {
+			0.125: '1/8W (0,125 W)',
+			0.25: '1/4W (0,25 W)',
+			0.5: '1/2W (0,5 W)',
+			1: '1W',
+			2: '2W',
+			5: '5W',
+			10: '10W'
+		};
+
+		function formatPower(power: number) {
+			return power >= 1 ? `${power.toFixed(2)} W` : `${(power * 1000).toFixed(0)} mW`;
+		}
+
 		function calculatePower(ohms: number) {
-			const voltage = parseFloat((document.getElementById('voltage') as HTMLInputElement).value) || 0;
-			const currentMA = parseFloat((document.getElementById('current') as HTMLInputElement).value) || 0;
+			const voltageInput = document.getElementById('voltage') as HTMLInputElement;
+			const currentInput = document.getElementById('current') as HTMLInputElement;
+			const voltage = parseFloat(voltageInput.value) || 0;
+			const currentMA = parseFloat(currentInput.value) || 0;
 			const current = currentMA / 1000;
 
-			let power = 0;
-			if (voltage > 0) {
-				power = (voltage * voltage) / ohms;
-			} else if (current > 0) {
-				power = current * current * ohms;
-			}
+			const powerFromVoltage = voltage > 0 ? (voltage * voltage) / ohms : null;
+			const powerFromCurrent = current > 0 ? current * current * ohms : null;
 
 			const powerText = document.getElementById('result-power')!;
 			const alertCard = document.getElementById('alert-card')!;
-			const alertTitle = document.getElementById('alert-title')!;
-			const alertDesc = document.getElementById('alert-desc')!;
 
-			if (power > 0) {
-				const formattedPower = power >= 1 ? `${power.toFixed(2)} W` : `${(power * 1000).toFixed(0)} mW`;
-				powerText.textContent = formattedPower;
-
-				alertCard.classList.remove('hidden');
-				if (power < 0.125) {
-					setAlert('bg-emerald-950/40 border-emerald-800 text-emerald-400', 'Operação Segura', 'Potência baixíssima. Resistor de 1/8W (0.125W) ou superior atende perfeitamente.', '✓');
-				} else if (power < 0.25) {
-					setAlert('bg-emerald-950/40 border-emerald-800 text-emerald-400', 'Uso Seguro', 'Adequado para resistores comuns de 1/4W (0.25W) ou maiores.', '✓');
-				} else if (power < 0.5) {
-					setAlert('bg-amber-950/40 border-amber-800 text-amber-400', 'Alerta: use resistor de 1/2W ou 1W', `A potência dissipada é de ${formattedPower}. O resistor comum de 1/4W (0.25W) vai queimar no circuito. Use 1/2W ou 1W para margem de segurança.`, '⚠');
-				} else {
-					setAlert('bg-red-950/40 border-red-800 text-red-400', 'Perigo: Alto risco de queima!', `Potência de ${formattedPower}. Use resistor de potência (fio ou óxido metálico) de no mínimo 2W ou redimensione o circuito.`, '⚠');
-				}
-			} else {
+			if (powerFromVoltage === null && powerFromCurrent === null) {
 				powerText.textContent = '-- W';
 				alertCard.classList.add('hidden');
+				return;
+			}
+
+			const power = powerFromVoltage ?? powerFromCurrent!;
+			const formattedPower = formatPower(power);
+			powerText.textContent = formattedPower;
+			alertCard.classList.remove('hidden');
+
+			// Tensão e corrente preenchidas divergem? Avise antes de qualquer recomendação.
+			if (powerFromVoltage !== null && powerFromCurrent !== null) {
+				const maior = Math.max(powerFromVoltage, powerFromCurrent);
+				const divergencia = Math.abs(powerFromVoltage - powerFromCurrent) / maior;
+				if (divergencia > 0.1) {
+					setAlert('bg-amber-950/40 border-amber-800 text-amber-400', 'Medições divergentes', `Com a tensão: ${formatPower(powerFromVoltage)}. Com a corrente: ${formatPower(powerFromCurrent)}. Confira as medições antes de trocar o componente — a recomendação abaixo usa a tensão.`, '⚠');
+					return;
+				}
+			}
+
+			// Regra de bancada do guia: resistor para pelo menos o DOBRO da potência dissipada.
+			const standards = [0.125, 0.25, 0.5, 1, 2, 5, 10];
+			const recommended = standards.find(s => s >= power * 2);
+			const recLabel = recommended !== undefined ? POWER_LABELS[recommended] : 'acima de 10W';
+
+			if (recommended !== undefined && recommended <= 0.25) {
+				setAlert('bg-emerald-950/40 border-emerald-800 text-emerald-400', 'Operação segura', `Dissipação de ${formattedPower}. Use um resistor de pelo menos ${recLabel} — margem de 2× sobre a potência calculada, dentro e fora do gabinete.`, '✓');
+			} else if (recommended !== undefined && recommended <= 1) {
+				setAlert('bg-amber-950/40 border-amber-800 text-amber-400', `Atenção: use pelo menos ${recLabel}`, `A potência dissipada é de ${formattedPower}. Com margem de 2× (regra de bancada), o resistor ideal é de ${recLabel} ou mais — um corpo menor vai esquentar, escurecer a placa e abrir de novo.`, '⚠');
+			} else {
+				setAlert('bg-red-950/40 border-red-800 text-red-400', 'Perigo: alto risco de queima', `Potência dissipada de ${formattedPower}. Use um resistor de potência de ${recLabel} (filme metálico ou fio, conforme a aplicação) ou redimensione o circuito.`, '⚠');
 			}
 		}
 
@@ -255,6 +331,29 @@ import Layout from '../../layouts/Layout.astro';
 			document.getElementById('alert-title')!.innerHTML = `<span>${icon}</span> ${title}`;
 			document.getElementById('alert-desc')!.textContent = desc;
 		}
+
+		function applyPreset(bandNames: string[], voltage: string) {
+			if (bandCountSelect.value !== '4') {
+				bandCountSelect.value = '4';
+				setupSelectors();
+			}
+			(document.getElementById('voltage') as HTMLInputElement).value = voltage;
+			(document.getElementById('current') as HTMLInputElement).value = '';
+			bandNames.forEach((name, bandIndex) => {
+				const btn = selectorsContainer.querySelector(
+					`.band-btn[data-band="${bandIndex}"][data-color-name="${name}"]`
+				) as HTMLButtonElement | null;
+				btn?.click();
+			});
+			calculate();
+		}
+
+		document.getElementById('preset-330')!.addEventListener('click', () =>
+			applyPreset(['Laranja', 'Laranja', 'Marrom'], '12')
+		);
+		document.getElementById('preset-4k7')!.addEventListener('click', () =>
+			applyPreset(['Amarelo', 'Violeta', 'Vermelho'], '')
+		);
 
 		bandCountSelect.addEventListener('change', setupSelectors);
 		toleranceSelect.addEventListener('change', calculate);

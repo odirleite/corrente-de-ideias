@@ -4,6 +4,12 @@ description: "Aprenda a diagnosticar a causa raiz de resistores carbonizados na 
 pubDate: 2026-12-06
 category: "Eletrônica de Bancada"
 readTime: "6 min de leitura"
+author: "Odirlei"
+tags: ["resistores", "diagnóstico", "bancada"]
+takeaways:
+  - "Resistor queimado quase sempre é sintoma: meça a linha a jusante antes de trocar a peça."
+  - "Dimensione a potência para pelo menos o dobro da dissipada real no circuito."
+  - "Se as faixas carbonizaram, confirme o valor por esquema/boardview, canal simétrico ou raspagem — nunca por chute."
 ---
 
 Um dos erros mais comuns na bancada de manutenção é abrir um equipamento, bater o olho em um resistor torrado, ler as faixas que sobraram, soldar um novo do mesmo valor ôhmico e ligar na tomada. Resultado: fumaça em três segundos e retrabalho.
@@ -35,7 +41,9 @@ Muitos técnicos conferem apenas a resistência em Ohms (`Ω`) e ignoram o taman
 
 Pela Lei de Joule, a potência dissipada no componente cresce com o **quadrado** da tensão ou da corrente:
 
-$$P = \frac{V^2}{R} \quad \text{ou} \quad P = I^2 \cdot R$$
+```text
+P = V²/R = I²·R
+```
 
 Se você medir `12 V` de queda em cima de um resistor de `330 Ω`, a potência dissipada será de `0,43 W`. Se você colocar ali um resistor comum de `1/4W` (`0,25W`), ele vai superaquecer, escurecer a placa de fenolite/fibra e abrir novamente em poucos dias.
 

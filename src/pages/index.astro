@@ -1,50 +1,128 @@
 ---
 import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import ResistorMotif from '../components/ResistorMotif.astro';
 
-const artigos = (await getCollection('artigos')).sort(
+const artigos = (await getCollection('artigos', ({ data }) => !data.draft)).sort(
 	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
 );
 ---
 
 <Layout title="Início">
-	<div class="max-w-4xl mx-auto py-8 space-y-14">
-		<!-- Hero Section -->
-		<section class="text-center space-y-4">
-			<div class="inline-block text-xs font-mono text-[#38bdf8] bg-[#111827] border border-slate-800 px-3 py-1 rounded-full">
-				Tecnologia, conhecimento e criatividade
-			</div>
-			<h1 class="text-4xl md:text-5xl font-extrabold tracking-tight text-white">
-				Eletrônica de bancada, <span class="text-[#38bdf8]">sem achismo.</span>
-			</h1>
-			<p class="text-slate-400 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-				Mais de 20 anos de experiência prática em manutenção de equipamentos e análise de circuitos transformados em guias diretos e calculadoras para o dia a dia do laboratório.
-			</p>
-			<div class="pt-4 flex flex-wrap justify-center gap-4">
-				<a href="/calculadoras/resistor" class="inline-flex items-center gap-2 bg-[#38bdf8] text-slate-950 px-6 py-3 rounded-lg font-semibold hover:bg-sky-400 transition">
-					Calculadora de Resistores
-				</a>
-				<a href="/artigos" class="inline-flex items-center gap-2 bg-[#111827] text-slate-200 border border-slate-800 px-6 py-3 rounded-lg font-semibold hover:border-[#38bdf8] transition">
-					Ler Guias Técnicos
-				</a>
+	<div class="space-y-16 sm:space-y-20">
+		<!-- Hero -->
+		<section class="relative overflow-hidden">
+			<svg
+				class="absolute inset-x-0 bottom-4 w-full h-16 sm:h-20 opacity-25 pointer-events-none"
+				viewBox="0 0 1200 120"
+				preserveAspectRatio="none"
+				aria-hidden="true"
+			>
+				<polyline
+					points="0,90 150,90 180,30 330,30 360,90 510,90 540,30 690,30 720,90 870,90 900,30 1050,30 1080,90 1200,90"
+					fill="none"
+					stroke="#43C6A5"
+					stroke-width="2"
+				/>
+			</svg>
+
+			<div class="relative grid lg:grid-cols-12 gap-10 items-center pb-28 sm:pb-32">
+				<div class="lg:col-span-7 space-y-6">
+					<p class="inline-block text-[11px] sm:text-xs font-mono tracking-wider text-accent bg-panel border border-edge px-3 py-1.5 rounded-full">
+						ELETRÔNICA DE BANCADA · MANUTENÇÃO · DIAGNÓSTICO
+					</p>
+					<h1 class="text-4xl sm:text-5xl xl:text-6xl font-extrabold tracking-tight text-white leading-[1.05]">
+						Eletrônica de bancada,<br />
+						<span class="text-accent">sem achismo.</span>
+					</h1>
+					<p class="text-slate-400 text-base sm:text-lg max-w-xl leading-relaxed">
+						Mais de 20 anos de experiência prática em manutenção de equipamentos e análise de circuitos transformados em guias diretos e calculadoras para o dia a dia do laboratório.
+					</p>
+					<div class="flex flex-wrap gap-3 pt-1">
+						<a href="/calculadoras/resistor" class="inline-flex items-center gap-2 bg-brandamber text-ink px-6 py-3 rounded-lg font-bold hover:bg-sky-400 transition">
+							Calcular um resistor
+							<span aria-hidden="true">→</span>
+						</a>
+						<a href="/artigos" class="inline-flex items-center gap-2 bg-panel text-slate-100 border border-edge px-6 py-3 rounded-lg font-semibold hover:border-accent transition">
+							Ler os guias de bancada
+						</a>
+					</div>
+					<dl class="flex flex-wrap gap-x-10 gap-y-4 pt-3">
+						<div>
+							<dt class="text-[11px] font-mono uppercase tracking-wider text-slate-500">Experiência</dt>
+							<dd class="text-xl font-extrabold text-white mt-0.5">20+ anos</dd>
+						</div>
+						<div>
+							<dt class="text-[11px] font-mono uppercase tracking-wider text-slate-500">Guias publicados</dt>
+							<dd class="text-xl font-extrabold text-white mt-0.5">{artigos.length}</dd>
+						</div>
+						<div>
+							<dt class="text-[11px] font-mono uppercase tracking-wider text-slate-500">Na calculadora</dt>
+							<dd class="text-xl font-extrabold text-white mt-0.5">Ω + W</dd>
+						</div>
+					</dl>
+				</div>
+
+				<div class="lg:col-span-5">
+					<div class="relative bg-panel border border-edge rounded-2xl p-6 sm:p-7 space-y-5 overflow-hidden">
+						<div class="absolute inset-0 bg-gradient-to-b from-accent/10 to-transparent pointer-events-none" aria-hidden="true"></div>
+						<p class="relative text-[11px] font-mono uppercase tracking-wider text-brandamber">Ferramenta de bancada</p>
+						<ResistorMotif class="relative w-full max-w-[260px] mx-auto" />
+						<h2 class="relative text-xl font-bold text-white">Código de cores e potência</h2>
+						<p class="relative text-sm text-slate-400 leading-relaxed">
+							Leia as faixas de um resistor, descubra o valor em ohms e valide a dissipação antes de soldar — com alerta de wattagem segura.
+						</p>
+						<p class="relative text-xs font-mono text-slate-500">4 ou 5 faixas · tolerância · P = V²/R</p>
+						<a href="/calculadoras/resistor" class="relative inline-flex items-center gap-2 bg-brandamber text-ink px-5 py-2.5 rounded-lg font-bold text-sm hover:bg-sky-400 transition w-full justify-center sm:w-auto">
+							Abrir a calculadora
+							<span aria-hidden="true">→</span>
+						</a>
+					</div>
+				</div>
 			</div>
 		</section>
 
-		<!-- Últimos Artigos Publicados -->
-		<section class="space-y-4">
-			<div class="flex items-center justify-between border-b border-[#111827] pb-3">
-				<h2 class="text-xl font-bold text-white">Últimos Guias de Bancada</h2>
-				<a href="/artigos" class="text-sm text-[#38bdf8] hover:underline">Ver todos →</a>
+		<!-- Últimos guias -->
+		<section class="space-y-6">
+			<div class="flex items-center justify-between gap-4 border-b border-edge pb-4">
+				<h2 class="text-xl sm:text-2xl font-extrabold text-white">Últimos guias de bancada</h2>
+				<a href="/artigos" class="text-sm font-semibold text-accent hover:underline shrink-0">Ver todos →</a>
 			</div>
 
-			<div class="grid gap-4">
-				{artigos.map((artigo) => (
-					<a href={`/artigos/${artigo.slug}`} class="block bg-[#111827]/40 border border-[#111827] hover:border-[#38bdf8]/50 rounded-xl p-5 transition group">
-						<div class="text-xs font-mono text-[#38bdf8] mb-1">{artigo.data.category} • {artigo.data.readTime}</div>
-						<h3 class="text-lg font-bold text-white group-hover:text-[#38bdf8] transition">{artigo.data.title}</h3>
-						<p class="text-slate-400 text-sm mt-1">{artigo.data.description}</p>
+			{artigos.length > 0 ? (
+				<div class="grid gap-5 sm:grid-cols-2">
+					{artigos.slice(0, 4).map((artigo) => <ArticleCard artigo={artigo} />)}
+				</div>
+			) : (
+				<p class="text-slate-400 text-sm border border-edge rounded-xl bg-panel/60 p-6">
+					Nenhum guia publicado ainda — o primeiro já está na bancada.
+				</p>
+			)}
+		</section>
+
+		<!-- Sobre o autor -->
+		<!-- TODO(autor): substituir nome, foto/iniciais e bio pelos dados reais. -->
+		<section class="bg-panel/50 border border-edge rounded-2xl p-6 sm:p-8">
+			<div class="flex flex-col sm:flex-row gap-6 items-start">
+				<div
+					class="w-16 h-16 shrink-0 rounded-full bg-accent text-ink grid place-items-center text-xl font-extrabold"
+					aria-hidden="true"
+				>
+					OD
+				</div>
+				<div class="space-y-3">
+					<p class="text-[11px] font-mono uppercase tracking-wider text-accent">Sobre o autor</p>
+					<h2 class="text-xl sm:text-2xl font-extrabold text-white">De técnico para técnico</h2>
+					<p class="text-slate-300 font-semibold">Odirlei</p>
+					<p class="text-sm sm:text-base text-slate-400 leading-relaxed max-w-2xl">
+						Sou técnico de bancada há mais de 20 anos, entre manutenção de equipamentos hospitalares e análise de circuitos. Este espaço registra diagnósticos reais de bancada e as calculadoras que uso no dia a dia para não trocar peça no achismo.
+					</p>
+					<a href="/artigos" class="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline">
+						Ler os guias de bancada
+						<span aria-hidden="true">→</span>
 					</a>
-				))}
+				</div>
 			</div>
 		</section>
 	</div>

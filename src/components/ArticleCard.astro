@@ -1,0 +1,37 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  artigo: CollectionEntry<'artigos'>;
+  headingLevel?: 'h2' | 'h3';
+}
+const { artigo, headingLevel = 'h3' } = Astro.props;
+const TitleTag = headingLevel;
+const dateLabel = new Intl.DateTimeFormat('pt-BR', {
+  day: '2-digit',
+  month: 'short',
+  year: 'numeric',
+  timeZone: 'UTC'
+}).format(artigo.data.pubDate);
+---
+
+<a
+  href={`/artigos/${artigo.slug}`}
+  class="group block bg-panel/60 border border-edge hover:border-accent/60 rounded-xl p-6 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+>
+  <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-mono mb-2.5">
+    <span class="text-accent">{artigo.data.category}</span>
+    <span class="text-slate-600" aria-hidden="true">•</span>
+    <span class="text-slate-400">{dateLabel}</span>
+    <span class="text-slate-600" aria-hidden="true">•</span>
+    <span class="text-slate-400">{artigo.data.readTime}</span>
+  </div>
+  <TitleTag class="text-lg sm:text-xl font-bold text-white group-hover:text-accent transition mb-2 leading-snug">
+    {artigo.data.title}
+  </TitleTag>
+  <p class="text-slate-400 text-sm leading-relaxed">{artigo.data.description}</p>
+  <span class="inline-flex items-center gap-1.5 mt-4 text-sm font-semibold text-accent">
+    Ler guia
+    <span aria-hidden="true" class="transition-transform group-hover:translate-x-0.5">→</span>
+  </span>
+</a>
