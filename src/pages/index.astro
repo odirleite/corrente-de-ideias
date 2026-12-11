@@ -78,6 +78,12 @@ const artigos = (await getCollection('artigos', ({ data }) => !data.draft)).sort
 							Abrir a calculadora
 							<span aria-hidden="true">→</span>
 						</a>
+						<div class="relative pt-3 border-t border-edge/80 flex items-center justify-between text-xs">
+							<span class="text-slate-400">Dimensionando LEDs?</span>
+							<a href="/calculadoras/led" class="font-semibold text-accent hover:underline">
+								Calculadora de LED →
+							</a>
+						</div>
 					</div>
 				</div>
 			</div>
