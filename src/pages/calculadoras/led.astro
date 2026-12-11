@@ -1,0 +1,281 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ResistorMotif from '../../components/ResistorMotif.astro';
+---
+
+<Layout
+	title="Calculadora de Resistor Limitador para LED"
+	description="Calcule o resistor limitador exato para LEDs únicos ou em série, descubra o valor comercial E24, veja as cores das faixas e valide a potência segura."
+>
+	<div class="max-w-5xl mx-auto space-y-6">
+		<div class="space-y-2">
+			<p class="text-[11px] font-mono uppercase tracking-wider text-brandamber">Ferramenta de bancada</p>
+			<h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Calculadora de resistor limitador para LED</h1>
+			<p class="text-slate-400 max-w-2xl text-sm sm:text-base leading-relaxed">Dimensione o resistor em série para um ou mais LEDs, encontre o valor comercial E24 mais próximo e evite superaquecimento na placa.</p>
+		</div>
+
+		<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+			<!-- Painel de Configuração -->
+			<div class="lg:col-span-7 bg-panel/60 border border-edge rounded-xl p-6 space-y-6">
+				<div>
+					<label for="led-preset" class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Cor / Tipo do LED (Preenche Tensão Típica)</label>
+					<select id="led-preset" class="w-full bg-ink border border-edge rounded-lg px-3 py-2.5 text-sm text-slate-200 focus:border-accent focus:ring-1 focus:ring-accent outline-none">
+						<option value="2.0" data-curr="20">Vermelho difuso / padrão (~2,0 V / 20 mA)</option>
+						<option value="2.1" data-curr="20">Amarelo / Laranja (~2,1 V / 20 mA)</option>
+						<option value="2.2" data-curr="20">Verde comum (~2,2 V / 20 mA)</option>
+						<option value="3.2" data-curr="20">Azul / Branco alto brilho (~3,2 V / 20 mA)</option>
+						<option value="3.3" data-curr="20">Verde esmeralda alto brilho (~3,3 V / 20 mA)</option>
+						<option value="1.5" data-curr="50">Infravermelho IR sensor/controle (~1,5 V / 50 mA)</option>
+						<option value="custom">Personalizado (inserir manualmente)</option>
+					</select>
+				</div>
+
+				<div class="flex flex-wrap items-center gap-2">
+					<span class="text-xs font-semibold text-slate-400 uppercase tracking-wider mr-1">Exemplos rápidos</span>
+					<button type="button" id="preset-5v" class="text-xs font-mono border border-edge rounded-full px-3 py-1.5 text-slate-300 hover:border-accent hover:text-accent transition">
+						Ex.: 5 V · 1 LED branco
+					</button>
+					<button type="button" id="preset-24v" class="text-xs font-mono border border-edge rounded-full px-3 py-1.5 text-slate-300 hover:border-accent hover:text-accent transition">
+						Ex.: 24 V · 1 LED vermelho (do guia)
+					</button>
+				</div>
+
+				<div class="border-t border-edge pt-6 space-y-4">
+					<h2 class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Parâmetros do Circuito</h2>
+					<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+						<div>
+							<label for="supply-v" class="block text-sm text-slate-300 mb-1.5">Tensão da fonte (V)</label>
+							<input type="number" id="supply-v" step="any" min="0" value="12" class="w-full bg-ink border border-edge rounded-lg px-3 py-2.5 text-sm text-slate-200 focus:border-accent outline-none" />
+						</div>
+						<div>
+							<label for="led-count" class="block text-sm text-slate-300 mb-1.5">Quantidade de LEDs em série</label>
+							<input type="number" id="led-count" min="1" step="1" value="1" class="w-full bg-ink border border-edge rounded-lg px-3 py-2.5 text-sm text-slate-200 focus:border-accent outline-none" />
+						</div>
+					</div>
+
+					<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+						<div>
+							<label for="led-v" class="block text-sm text-slate-300 mb-1.5">Queda direta por LED — Vf (V)</label>
+							<input type="number" id="led-v" step="any" min="0" value="2.0" class="w-full bg-ink border border-edge rounded-lg px-3 py-2.5 text-sm text-slate-200 focus:border-accent outline-none" />
+						</div>
+						<div>
+							<label for="led-ma" class="block text-sm text-slate-300 mb-1.5">Corrente desejada (mA)</label>
+							<input type="number" id="led-ma" step="any" min="0" value="20" class="w-full bg-ink border border-edge rounded-lg px-3 py-2.5 text-sm text-slate-200 focus:border-accent outline-none" />
+						</div>
+					</div>
+					<p id="circuit-summary" class="text-xs font-mono text-slate-400 min-h-5" aria-live="polite"></p>
+				</div>
+			</div>
+
+			<!-- Painel de Resultados -->
+			<div class="lg:col-span-5 space-y-6">
+				<div class="bg-panel border border-edge rounded-xl p-6 space-y-5 relative overflow-hidden">
+					<div class="absolute inset-0 bg-gradient-to-b from-accent/5 to-transparent pointer-events-none" aria-hidden="true"></div>
+
+					<div class="text-center border-b border-edge pb-4 relative">
+						<span class="text-xs font-mono uppercase tracking-wider text-slate-400">Valor Comercial Recomendado (E24)</span>
+						<div id="std-res" class="text-3xl sm:text-4xl font-bold font-mono text-slate-100 mt-1">510 Ω</div>
+						<div id="color-hint" class="text-xs font-mono text-accent font-semibold mt-2">Verde › Marrom › Marrom</div>
+					</div>
+
+					<div class="grid grid-cols-2 gap-3 text-center relative">
+						<div class="bg-ink rounded-lg p-3 border border-edge">
+							<span class="block text-[11px] font-mono text-slate-400 uppercase">Cálculo Exato</span>
+							<span id="exact-res" class="text-base font-bold font-mono text-slate-200 mt-0.5 block">500 Ω</span>
+						</div>
+						<div class="bg-ink rounded-lg p-3 border border-edge">
+							<span class="block text-[11px] font-mono text-slate-400 uppercase">Dissipação Real</span>
+							<span id="power-res" class="text-base font-bold font-mono text-accent mt-0.5 block">196 mW</span>
+						</div>
+					</div>
+				</div>
+
+				<div id="led-alert" class="rounded-xl border p-4 space-y-2 text-sm bg-amber-950/40 border-amber-800 text-amber-400" role="status">
+					<h2 id="led-alert-title" class="font-bold flex items-center gap-2"></h2>
+					<p id="led-alert-desc" class="text-slate-300 leading-relaxed"></p>
+				</div>
+			</div>
+		</div>
+
+		<!-- Âncora para o Artigo Técnico -->
+		<section class="bg-panel/40 border border-edge rounded-xl p-6">
+			<div class="flex flex-col sm:flex-row gap-5 items-start">
+				<ResistorMotif class="w-32 shrink-0 hidden sm:block" />
+				<div>
+					<h2 class="text-lg font-semibold text-slate-200 mb-2">Por que ligar vários LEDs em paralelo com um único resistor queima o circuito?</h2>
+					<p class="text-slate-400 text-sm leading-relaxed mb-4">Na bancada, economizar resistores compartilhando um único limitador causa fuga térmica e queima em efeito dominó. Veja como dimensionar LEDs em 5 V, 12 V e 24 V.</p>
+					<div class="flex flex-wrap gap-4">
+						<a href="/artigos/resistor-limitador-led-bancada" class="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline">
+							Ler o guia completo de LEDs na bancada
+							<span aria-hidden="true">→</span>
+						</a>
+						<a href="/calculadoras/resistor" class="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-400 hover:text-white transition">
+							Abrir calculadora de resistores
+							<span aria-hidden="true">→</span>
+						</a>
+					</div>
+				</div>
+			</div>
+		</section>
+	</div>
+
+	<script>
+		const e24Bases = [1.0, 1.1, 1.2, 1.3, 1.5, 1.6, 1.8, 2.0, 2.2, 2.4, 2.7, 3.0, 3.3, 3.6, 3.9, 4.3, 4.7, 5.1, 5.6, 6.2, 6.8, 7.5, 8.2, 9.1];
+		const colorNames = ['Preto', 'Marrom', 'Vermelho', 'Laranja', 'Amarelo', 'Verde', 'Azul', 'Violeta', 'Cinza', 'Branco'];
+		const POWER_LABELS: Record<number, string> = {
+			0.125: '1/8W (0,125 W)',
+			0.25: '1/4W (0,25 W)',
+			0.5: '1/2W (0,5 W)',
+			1: '1W',
+			2: '2W',
+			5: '5W',
+			10: '10W'
+		};
+
+		function getNearestE24(target: number): number {
+			if (target <= 0) return 0;
+			let best = 1;
+			let minDiff = Infinity;
+			for (let exp = 0; exp <= 6; exp++) {
+				const mult = Math.pow(10, exp);
+				for (const base of e24Bases) {
+					const val = Math.round(base * mult * 10) / 10;
+					const diff = val >= target ? (val - target) : (target - val) * 1.4;
+					if (diff < minDiff) {
+						minDiff = diff;
+						best = val;
+					}
+				}
+			}
+			return best;
+		}
+
+		function getBandNames(ohms: number): string {
+			if (ohms < 1) return 'Valor abaixo de 1 Ω';
+			if (ohms < 10) {
+				const str = Math.round(ohms * 10).toString().padStart(2, '0');
+				return `${colorNames[parseInt(str[0])]} › ${colorNames[parseInt(str[1])]} › Ouro`;
+			}
+			const str = Math.round(ohms).toString();
+			const d1 = parseInt(str[0]);
+			const d2 = parseInt(str[1]);
+			const zeros = str.length - 2;
+			if (zeros > 9) return 'Acima de 1 GΩ';
+			return `${colorNames[d1]} › ${colorNames[d2]} › ${colorNames[zeros]}`;
+		}
+
+		function formatOhms(val: number): string {
+			if (val >= 1000000) return `${(val / 1000000).toFixed(2).replace(/\.00$/, '')} MΩ`;
+			if (val >= 1000) return `${(val / 1000).toFixed(2).replace(/\.00$/, '')} kΩ`;
+			return `${Math.round(val * 10) / 10} Ω`;
+		}
+
+		function formatPower(power: number): string {
+			return power >= 1 ? `${power.toFixed(2)} W` : `${Math.round(power * 1000)} mW`;
+		}
+
+		function setAlert(classes: string, title: string, desc: string, icon: string) {
+			const card = document.getElementById('led-alert')!;
+			card.className = `rounded-xl border p-4 space-y-2 text-sm ${classes}`;
+			document.getElementById('led-alert-title')!.innerHTML = `<span>${icon}</span> ${title}`;
+			document.getElementById('led-alert-desc')!.textContent = desc;
+		}
+
+		function updateCalc() {
+			const vs = parseFloat((document.getElementById('supply-v') as HTMLInputElement).value) || 0;
+			const count = Math.max(1, parseInt((document.getElementById('led-count') as HTMLInputElement).value) || 1);
+			const vf = parseFloat((document.getElementById('led-v') as HTMLInputElement).value) || 0;
+			const ma = parseFloat((document.getElementById('led-ma') as HTMLInputElement).value) || 0;
+
+			const exactEl = document.getElementById('exact-res')!;
+			const stdEl = document.getElementById('std-res')!;
+			const powerEl = document.getElementById('power-res')!;
+			const colorEl = document.getElementById('color-hint')!;
+			const summaryEl = document.getElementById('circuit-summary')!;
+
+			const totalVf = vf * count;
+			const vDrop = vs - totalVf;
+
+			if (vs <= 0 || ma <= 0 || vf < 0) {
+				exactEl.textContent = '-- Ω';
+				stdEl.textContent = '-- Ω';
+				powerEl.textContent = '-- W';
+				colorEl.textContent = 'Preencha tensão e corrente';
+				summaryEl.textContent = '';
+				setAlert('bg-amber-950/40 border-amber-800 text-amber-400', 'Dados incompletos', 'Informe tensão da fonte e corrente desejada maiores que zero.', '⚠');
+				return;
+			}
+
+			if (vDrop <= 0) {
+				exactEl.textContent = 'Insuficiente';
+				stdEl.textContent = '-- Ω';
+				powerEl.textContent = '-- W';
+				colorEl.textContent = 'Fonte abaixo da soma de Vf';
+				summaryEl.textContent = `${count} LED(s) em série exigem > ${totalVf.toFixed(1)} V`;
+				setAlert('bg-red-950/40 border-red-800 text-red-400', 'Tensão da fonte insuficiente', `A soma das quedas dos LEDs (${totalVf.toFixed(1)} V) é maior ou igual à fonte (${vs.toFixed(1)} V). Reduza os LEDs em série ou aumente a tensão.`, '⚠');
+				return;
+			}
+
+			const currentA = ma / 1000;
+			const exactOhms = vDrop / currentA;
+			const stdOhms = getNearestE24(exactOhms);
+			const realCurrentA = vDrop / stdOhms;
+			const powerW = realCurrentA * realCurrentA * stdOhms;
+
+			exactEl.textContent = formatOhms(exactOhms);
+			stdEl.textContent = formatOhms(stdOhms);
+			powerEl.textContent = formatPower(powerW);
+			colorEl.textContent = `${getBandNames(stdOhms)} (4 faixas)`;
+			summaryEl.textContent = `Queda no resistor: ${vDrop.toFixed(2)} V · Corrente real com E24: ${(realCurrentA * 1000).toFixed(1)} mA`;
+
+			const standards = [0.125, 0.25, 0.5, 1, 2, 5, 10];
+			const recommended = standards.find(s => s >= powerW * 2);
+			const recLabel = recommended !== undefined ? POWER_LABELS[recommended] : 'acima de 10W';
+
+			if (recommended !== undefined && recommended <= 0.25) {
+				setAlert('bg-emerald-950/40 border-emerald-800 text-emerald-400', 'Operação segura', `Dissipação real de ${formatPower(powerW)}. Use um resistor de ${formatOhms(stdOhms)} de pelo menos ${recLabel} — folga térmica de 2× garantida.`, '✓');
+			} else if (recommended !== undefined && recommended <= 1) {
+				setAlert('bg-amber-950/40 border-amber-800 text-amber-400', `Atenção: use resistor de ${recLabel}`, `Dissipação de ${formatPower(powerW)}. Aplicando a margem de bancada de 2×, instale ${formatOhms(stdOhms)} de ${recLabel} ou mais para não escurecer a placa.`, '⚠');
+			} else {
+				setAlert('bg-red-950/40 border-red-800 text-red-400', 'Alta dissipação térmica', `O resistor vai dissipar ${formatPower(powerW)}. Use componente de potência de ${recLabel} ou associe mais LEDs em série para aproveitar a tensão.`, '⚠');
+			}
+		}
+
+		const presetSelect = document.getElementById('led-preset') as HTMLSelectElement;
+		presetSelect.addEventListener('change', () => {
+			if (presetSelect.value !== 'custom') {
+				(document.getElementById('led-v') as HTMLInputElement).value = presetSelect.value;
+				const opt = presetSelect.options[presetSelect.selectedIndex];
+				(document.getElementById('led-ma') as HTMLInputElement).value = opt.dataset.curr || '20';
+			}
+			updateCalc();
+		});
+
+		document.getElementById('preset-5v')!.addEventListener('click', () => {
+			presetSelect.value = '3.2';
+			(document.getElementById('supply-v') as HTMLInputElement).value = '5';
+			(document.getElementById('led-count') as HTMLInputElement).value = '1';
+			(document.getElementById('led-v') as HTMLInputElement).value = '3.2';
+			(document.getElementById('led-ma') as HTMLInputElement).value = '20';
+			updateCalc();
+		});
+
+		document.getElementById('preset-24v')!.addEventListener('click', () => {
+			presetSelect.value = '2.0';
+			(document.getElementById('supply-v') as HTMLInputElement).value = '24';
+			(document.getElementById('led-count') as HTMLInputElement).value = '1';
+			(document.getElementById('led-v') as HTMLInputElement).value = '2.0';
+			(document.getElementById('led-ma') as HTMLInputElement).value = '20';
+			updateCalc();
+		});
+
+		['supply-v', 'led-count', 'led-v', 'led-ma'].forEach(id => {
+			document.getElementById(id)!.addEventListener('input', () => {
+				if (id === 'led-v' || id === 'led-ma') presetSelect.value = 'custom';
+				updateCalc();
+			});
+		});
+
+		updateCalc();
+	</script>
+</Layout>

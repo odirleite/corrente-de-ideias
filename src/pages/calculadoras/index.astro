@@ -1,0 +1,50 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const calculadoras = [
+	{
+		href: '/calculadoras/resistor',
+		tag: '4 e 5 faixas · Lei de Joule',
+		title: 'Calculadora de Código de Cores de Resistores e Potência',
+		description: 'Identifique a resistência pelas faixas de cores e valide a margem térmica de 2× para não queimar o componente na bancada.',
+	},
+	{
+		href: '/calculadoras/led',
+		tag: 'Série E24 · Dissipação térmica',
+		title: 'Calculadora de Resistor Limitador para LED',
+		description: 'Calcule o resistor ideal para um LED ou associação em série em 5 V, 12 V e 24 V com sugestão automática de valor comercial.',
+	},
+];
+---
+
+<Layout
+	title="Calculadoras de Eletrônica de Bancada"
+	description="Ferramentas rápidas e sem enrolação para cálculo de resistores, potência dissipada e dimensionamento de LEDs na bancada."
+>
+	<div class="max-w-4xl mx-auto space-y-8">
+		<div class="space-y-2 border-b border-edge pb-6">
+			<p class="text-[11px] font-mono uppercase tracking-wider text-brandamber">Utilidades de bancada</p>
+			<h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Calculadoras Técnicas</h1>
+			<p class="text-slate-400 text-sm sm:text-base max-w-2xl leading-relaxed">
+				Micro-ferramentas construídas com margem de segurança real de laboratório para evitar retrabalho na placa.
+			</p>
+		</div>
+
+		<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+			{calculadoras.map((calc) => (
+				<a href={calc.href} class="block bg-panel/60 border border-edge hover:border-accent/60 rounded-xl p-6 transition group space-y-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+					<span class="inline-block text-xs font-mono text-accent">{calc.tag}</span>
+					<h2 class="text-xl font-bold text-white group-hover:text-accent transition leading-snug">
+						{calc.title}
+					</h2>
+					<p class="text-slate-400 text-sm leading-relaxed">
+						{calc.description}
+					</p>
+					<span class="inline-flex items-center gap-1.5 text-sm font-semibold text-accent pt-1">
+						Abrir ferramenta <span aria-hidden="true">→</span>
+					</span>
+				</a>
+			))}
+		</div>
+	</div>
+</Layout>
