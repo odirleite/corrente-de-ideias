@@ -45,10 +45,11 @@ const jsonLd = {
 	datePublished: artigo.data.pubDate.toISOString(),
 	author: { '@type': 'Person', name: artigo.data.author },
 	inLanguage: 'pt-BR',
+	...(artigo.data.cover ? { image: artigo.data.cover } : {}),
 };
 ---
 
-<Layout title={artigo.data.title} description={artigo.data.description} ogType="article">
+<Layout title={artigo.data.title} description={artigo.data.description} ogType="article" ogImagePath={artigo.data.cover}>
 	<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 	<div id="reading-progress" class="fixed top-0 left-0 h-1 bg-accent w-0 z-[60]" aria-hidden="true"></div>
 

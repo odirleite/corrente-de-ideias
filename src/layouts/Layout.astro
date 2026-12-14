@@ -5,17 +5,19 @@ interface Props {
 	title: string;
 	description?: string;
 	ogType?: 'website' | 'article';
+	ogImagePath?: string;
 }
 
 const {
 	title,
 	description = 'Corrente de Ideias — eletrônica de bancada sem achismo: guias de diagnóstico, manutenção de equipamentos e calculadoras de bancada, de técnico para técnico.',
 	ogType = 'website',
+	ogImagePath = '/og.svg',
 } = Astro.props;
 
 const siteBase = Astro.site?.href.replace(/\/$/, '');
 const canonical = siteBase ? new URL(Astro.url.pathname, siteBase).href : undefined;
-const ogImage = siteBase ? new URL('/og.svg', siteBase).href : undefined;
+const ogImage = siteBase ? new URL(ogImagePath, siteBase).href : undefined;
 
 const pathname = Astro.url.pathname;
 const navLink = (href: string) =>

@@ -19,7 +19,7 @@ Vale para fonte de TV, monitor, equipamento hospitalar, carregador e fonte indus
 
 ## Antes de tudo: segurança no primário
 
-Fonte chaveada não é placa de baixa tensão. O primário está ligado direto à rede elétrica, e o capacitor de filtro do primário pode ficar carregado com mais de 300 V mesmo depois de tirar da tomada.
+Fonte chaveada não é placa de baixa tensão. O primário está ligado direto à rede elétrica, e o capacitor de filtro do primário pode ficar carregado com mais de `300 V` mesmo depois de tirar da tomada.
 
 Regras que eu não negocio na bancada:
 
@@ -77,8 +77,8 @@ Este é o teste que separa a fonte em duas metades.
 
 Com a fonte energizada (com cuidado e, se possível, transformador isolador), meça a tensão contínua sobre o capacitor de filtro do primário, com o negativo no terra do primário:
 
-- Rede de 127 V: espere algo na ordem de **150–180 V** contínuos.
-- Rede de 220 V: espere algo na ordem de **290–320 V** contínuos.
+- Rede de `127 V`: espere algo na ordem de `150–180 V` contínuos.
+- Rede de `220 V`: espere algo na ordem de `290–320 V` contínuos.
 
 Os valores variam com a rede e com o projeto, mas a lógica é: **se não há tensão no capacitor, o defeito está antes dele** — cabo, fusível, NTC, filtro de linha, ponte. Se há tensão normal no capacitor e a fonte não parte, o defeito está **depois**: partida, controle ou chaveador.
 
