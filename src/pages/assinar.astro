@@ -1,0 +1,70 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+
+const artigos = (await getCollection('artigos', ({ data }) => !data.draft)).sort(
+	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+const siteBase = Astro.site?.href.replace(/\/$/, '') ?? 'https://corrente-de-ideias.odirleite82.workers.dev';
+const feedUrl = `${siteBase}/rss.xml`;
+---
+
+<Layout title="Assinar pelo RSS" description="Assine o Corrente de Ideias pelo feed RSS e receba cada guia novo no seu aplicativo leitor de feeds, sem depender de rede social.">
+	<div class="space-y-10">
+		<div class="space-y-3 border-b border-edge pb-6">
+			<p class="text-[11px] font-mono uppercase tracking-wider text-accent">Assinatura</p>
+			<h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Assine pelo RSS</h1>
+			<p class="text-slate-400 text-sm sm:text-base max-w-2xl leading-relaxed">
+				O RSS é um jeito simples e antigo de acompanhar blogs: você assina uma vez no seu
+				aplicativo leitor de feeds e cada guia novo aparece lá automaticamente — sem
+				depender de rede social, algoritmo ou e-mail.
+			</p>
+		</div>
+
+		<section class="bg-panel/60 border border-edge rounded-xl p-6 space-y-4">
+			<h2 class="text-lg font-bold text-white">Como assinar em 30 segundos</h2>
+			<ol class="list-decimal pl-6 space-y-2 text-slate-300 text-sm sm:text-base leading-relaxed">
+				<li>Abra seu aplicativo leitor de feeds (Feedly, Inoreader, Thunderbird ou outro).</li>
+				<li>Escolha <strong class="text-white">“Adicionar feed”</strong> ou <strong class="text-white">“Seguir site”</strong>.</li>
+				<li>Cole o endereço abaixo e confirme.</li>
+			</ol>
+			<div class="flex flex-col sm:flex-row gap-3 sm:items-center">
+				<code id="feed-url" class="font-mono text-sm bg-ink border border-edge text-sky-300 px-3 py-2.5 rounded-lg break-all flex-1">{feedUrl}</code>
+				<button id="copiar-feed" type="button" class="shrink-0 bg-brandamber text-ink font-bold text-sm px-5 py-2.5 rounded-lg hover:bg-sky-400 transition">
+					Copiar endereço
+				</button>
+			</div>
+			<p class="text-slate-400 text-sm leading-relaxed">
+				Se você abrir o endereço direto no navegador, vai ver um arquivo em código (XML):
+				é normal — ele é feito para os aplicativos lerem, não para pessoas.
+			</p>
+		</section>
+
+		<section class="space-y-5">
+			<div class="space-y-1">
+				<p class="text-[11px] font-mono uppercase tracking-wider text-accent">No feed agora</p>
+				<h2 class="text-2xl font-bold text-white">Guias mais recentes</h2>
+			</div>
+			<div class="grid gap-5 sm:grid-cols-2">
+				{artigos.map((artigo) => <ArticleCard artigo={artigo} headingLevel="h3" />)}
+			</div>
+		</section>
+	</div>
+
+	<script>
+		const botao = document.getElementById('copiar-feed');
+		const campo = document.getElementById('feed-url');
+		botao?.addEventListener('click', async () => {
+			if (!campo) return;
+			try {
+				await navigator.clipboard.writeText(campo.textContent?.trim() ?? '');
+				botao.textContent = 'Copiado!';
+				setTimeout(() => (botao.textContent = 'Copiar endereço'), 2000);
+			} catch {
+				botao.textContent = 'Selecione e copie o endereço';
+			}
+		});
+	</script>
+</Layout>
