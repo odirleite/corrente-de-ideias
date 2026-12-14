@@ -14,7 +14,7 @@ const artigos = (await getCollection('artigos', ({ data }) => !data.draft)).sort
 			<p class="text-[11px] font-mono uppercase tracking-wider text-accent">Guias de bancada</p>
 			<h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Artigos e guias técnicos</h1>
 			<p class="text-slate-400 text-sm sm:text-base max-w-2xl leading-relaxed">
-				Diagnóstico real de circuitos, manutenção eletrônica e fundamentos aplicados — sem enrolação teórica.
+				Diagnóstico real de circuitos, manutenção eletrônica e eletrônica de áudio — sem enrolação teórica.
 			</p>
 			<p class="text-xs font-mono text-slate-500">{artigos.length} {artigos.length === 1 ? 'guia publicado' : 'guias publicados'}</p>
 		</div>
