@@ -25,6 +25,8 @@ Antes de energizar a placa com um componente novo:
 - **Meça a linha após o resistor em relação ao terra (GND):** Use o multímetro na escala de continuidade ou resistência baixa. Se houver curto franco, verifique diodos retificadores, capacitores cerâmicos SMD rachados, reguladores lineares e transistores/MOSFETs chaveadores ligados àquela trilha.
 - **Inspecione o circuito de *snubber* e partida:** Em fontes chaveadas, se o CI oscilador ou o MOSFET principal entrar em curto entre Dreno e Source, a corrente de pico atravessa o resistor de *sense* (geralmente de valor muito baixo, abaixo de `1 Ω`) e o destrói instantaneamente.
 
+Se o resistor queimado é de partida ou de *gate* numa fonte chaveada, a ordem completa de diagnóstico que eu sigo está no guia [Fonte chaveada não liga: por onde começar o diagnóstico](/artigos/fonte-chaveada-nao-liga-diagnostico) — o Passo 4 cobre exatamente a partida e o VCC do CI.
+
 ## 2. Como descobrir o valor quando a tinta carbonizou
 
 Quando o calor apaga as faixas centrais do componente, você tem três caminhos na bancada antes de sair chutando valores:
