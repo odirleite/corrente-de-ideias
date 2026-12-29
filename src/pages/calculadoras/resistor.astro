@@ -9,9 +9,9 @@ import ResistorMotif from '../../components/ResistorMotif.astro';
 >
 	<div class="max-w-5xl mx-auto space-y-6">
 		<div class="space-y-2">
-			<p class="text-[11px] font-mono uppercase tracking-wider text-brandamber">Ferramenta de bancada</p>
+			<p class="text-[11px] font-mono uppercase tracking-wider text-brandamber">Ferramenta do técnico</p>
 			<h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Calculadora de código de cores de resistores</h1>
-			<p class="text-slate-400 max-w-2xl text-sm sm:text-base leading-relaxed">Selecione as faixas de cores do resistor para obter sua resistência e calcule a potência com segurança para não queimar componentes na sua bancada.</p>
+			<p class="text-slate-400 max-w-2xl text-sm sm:text-base leading-relaxed">Selecione as faixas de cores do resistor para obter sua resistência e calcule a potência com segurança para não queimar componentes.</p>
 		</div>
 
 		<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
@@ -46,7 +46,7 @@ import ResistorMotif from '../../components/ResistorMotif.astro';
 				</div>
 
 				<div class="border-t border-edge pt-6 space-y-4">
-					<h2 class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Cálculo de Dissipação (Bancada)</h2>
+					<h2 class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Cálculo de Dissipação</h2>
 					<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 						<div>
 							<label for="voltage" class="block text-sm text-slate-300 mb-1.5">Tensão no resistor (V)</label>
@@ -99,7 +99,7 @@ import ResistorMotif from '../../components/ResistorMotif.astro';
 				<ResistorMotif class="w-32 shrink-0 hidden sm:block" />
 				<div>
 					<h2 class="text-lg font-semibold text-slate-200 mb-2">Está tentando descobrir por que o resistor queimou?</h2>
-					<p class="text-slate-400 text-sm leading-relaxed mb-4">Errar o cálculo de dissipação é o maior motivo de retorno de equipamentos. Escrevemos um guia técnico completo sobre como diagnosticar e substituir resistores direto na bancada.</p>
+					<p class="text-slate-400 text-sm leading-relaxed mb-4">Errar o cálculo de dissipação é o maior motivo de retorno de equipamentos. Escrevemos um guia técnico completo sobre como diagnosticar e substituir resistores sem retrabalho.</p>
 					<a href="/artigos/resistor-queimado-potencia" class="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline">
 						Ler o guia completo de substituição
 						<span aria-hidden="true">→</span>
@@ -311,7 +311,7 @@ import ResistorMotif from '../../components/ResistorMotif.astro';
 				}
 			}
 
-			// Regra de bancada do guia: resistor para pelo menos o DOBRO da potência dissipada.
+			// Regra prática do guia: resistor para pelo menos o DOBRO da potência dissipada.
 			const standards = [0.125, 0.25, 0.5, 1, 2, 5, 10];
 			const recommended = standards.find(s => s >= power * 2);
 			const recLabel = recommended !== undefined ? POWER_LABELS[recommended] : 'acima de 10W';
@@ -319,7 +319,7 @@ import ResistorMotif from '../../components/ResistorMotif.astro';
 			if (recommended !== undefined && recommended <= 0.25) {
 				setAlert('bg-emerald-950/40 border-emerald-800 text-emerald-400', 'Operação segura', `Dissipação de ${formattedPower}. Use um resistor de pelo menos ${recLabel} — margem de 2× sobre a potência calculada, dentro e fora do gabinete.`, '✓');
 			} else if (recommended !== undefined && recommended <= 1) {
-				setAlert('bg-amber-950/40 border-amber-800 text-amber-400', `Atenção: use pelo menos ${recLabel}`, `A potência dissipada é de ${formattedPower}. Com margem de 2× (regra de bancada), o resistor ideal é de ${recLabel} ou mais — um corpo menor vai esquentar, escurecer a placa e abrir de novo.`, '⚠');
+				setAlert('bg-amber-950/40 border-amber-800 text-amber-400', `Atenção: use pelo menos ${recLabel}`, `A potência dissipada é de ${formattedPower}. Com margem de 2× (regra prática), o resistor ideal é de ${recLabel} ou mais — um corpo menor vai esquentar, escurecer a placa e abrir de novo.`, '⚠');
 			} else {
 				setAlert('bg-red-950/40 border-red-800 text-red-400', 'Perigo: alto risco de queima', `Potência dissipada de ${formattedPower}. Use um resistor de potência de ${recLabel} (filme metálico ou fio, conforme a aplicação) ou redimensione o circuito.`, '⚠');
 			}

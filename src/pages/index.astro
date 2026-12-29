@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
-import ArticleCard from '../components/ArticleCard.astro';
+import FeaturedCard from '../components/FeaturedCard.astro';
 import ResistorMotif from '../components/ResistorMotif.astro';
 
 const artigos = (await getCollection('artigos', ({ data }) => !data.draft)).sort(
@@ -30,10 +30,10 @@ const artigos = (await getCollection('artigos', ({ data }) => !data.draft)).sort
 			<div class="relative grid lg:grid-cols-12 gap-10 items-center pb-28 sm:pb-32">
 				<div class="lg:col-span-7 space-y-6">
 					<p class="inline-block text-[11px] sm:text-xs font-mono tracking-wider text-accent bg-panel border border-edge px-3 py-1.5 rounded-full">
-						ELETRÔNICA DE BANCADA · ÁUDIO · DIAGNÓSTICO
+						ELETRÔNICA · ÁUDIO · DIAGNÓSTICO
 					</p>
 					<h1 class="text-4xl sm:text-5xl xl:text-6xl font-extrabold tracking-tight text-white leading-[1.05]">
-						Eletrônica de bancada,<br />
+						Diagnóstico eletrônico,<br />
 						<span class="text-accent">sem achismo.</span>
 					</h1>
 					<p class="text-slate-400 text-base sm:text-lg max-w-xl leading-relaxed">
@@ -45,7 +45,7 @@ const artigos = (await getCollection('artigos', ({ data }) => !data.draft)).sort
 							<span aria-hidden="true">→</span>
 						</a>
 						<a href="/artigos" class="inline-flex items-center gap-2 bg-panel text-slate-100 border border-edge px-6 py-3 rounded-lg font-semibold hover:border-accent transition">
-							Ler os guias de bancada
+							Ler os guias
 						</a>
 					</div>
 					<dl class="flex flex-wrap gap-x-10 gap-y-4 pt-3">
@@ -67,7 +67,7 @@ const artigos = (await getCollection('artigos', ({ data }) => !data.draft)).sort
 				<div class="lg:col-span-5">
 					<div class="relative bg-panel border border-edge rounded-2xl p-6 sm:p-7 space-y-5 overflow-hidden">
 						<div class="absolute inset-0 bg-gradient-to-b from-accent/10 to-transparent pointer-events-none" aria-hidden="true"></div>
-						<p class="relative text-[11px] font-mono uppercase tracking-wider text-brandamber">Ferramenta de bancada</p>
+						<p class="relative text-[11px] font-mono uppercase tracking-wider text-brandamber">Ferramenta do técnico</p>
 						<ResistorMotif class="relative w-full max-w-[260px] mx-auto" />
 						<h2 class="relative text-xl font-bold text-white">Código de cores e potência</h2>
 						<p class="relative text-sm text-slate-400 leading-relaxed">
@@ -89,20 +89,20 @@ const artigos = (await getCollection('artigos', ({ data }) => !data.draft)).sort
 			</div>
 		</section>
 
-		<!-- Últimos guias -->
+		<!-- Guias em destaque -->
 		<section class="space-y-6">
 			<div class="flex items-center justify-between gap-4 border-b border-edge pb-4">
-				<h2 class="text-xl sm:text-2xl font-extrabold text-white">Últimos guias de bancada</h2>
+				<h2 class="text-xl sm:text-2xl font-extrabold text-white">Guias em destaque</h2>
 				<a href="/artigos" class="text-sm font-semibold text-accent hover:underline shrink-0">Ver todos →</a>
 			</div>
 
 			{artigos.length > 0 ? (
-				<div class="grid gap-5 sm:grid-cols-2">
-					{artigos.slice(0, 4).map((artigo) => <ArticleCard artigo={artigo} />)}
+				<div class="flex gap-5 overflow-x-auto snap-x snap-mandatory pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 sm:pb-0 sm:grid sm:grid-cols-3 sm:overflow-visible">
+					{artigos.slice(0, 3).map((artigo) => <FeaturedCard artigo={artigo} />)}
 				</div>
 			) : (
 				<p class="text-slate-400 text-sm border border-edge rounded-xl bg-panel/60 p-6">
-					Nenhum guia publicado ainda — o primeiro já está na bancada.
+					Nenhum guia publicado ainda — o primeiro já está a caminho.
 				</p>
 			)}
 		</section>
@@ -122,10 +122,10 @@ const artigos = (await getCollection('artigos', ({ data }) => !data.draft)).sort
 					<h2 class="text-xl sm:text-2xl font-extrabold text-white">De técnico para técnico</h2>
 					<p class="text-slate-300 font-semibold">Odirlei</p>
 					<p class="text-sm sm:text-base text-slate-400 leading-relaxed max-w-2xl">
-						Sou técnico de bancada há mais de 20 anos, entre manutenção de equipamentos hospitalares e análise de circuitos. Aqui a bancada cobre os dois mundos: a eletrônica que mantém o equipamento hospitalar funcionando e a eletrônica que faz a música soar — amplificadores, pedais e instrumentos. Este espaço registra diagnósticos reais de bancada e as calculadoras que uso no dia a dia para não trocar peça no achismo.
+						Sou técnico em equipamentos médicos há mais de 20 anos, entre hospitais, clínicas e o campo. Sinceramente, prefiro o dinamismo de resolver o problema onde ele acontece a ficar preso numa bancada. Aqui registro diagnósticos reais dos dois mundos que vivo: a eletrônica que mantém o equipamento hospitalar funcionando e a eletrônica que faz a música soar — amplificadores, pedais e instrumentos — com as calculadoras que uso no dia a dia para não trocar peça no achismo.
 					</p>
 					<a href="/artigos" class="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline">
-						Ler os guias de bancada
+						Ler os guias
 						<span aria-hidden="true">→</span>
 					</a>
 				</div>

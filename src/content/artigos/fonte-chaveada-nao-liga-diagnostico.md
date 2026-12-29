@@ -1,11 +1,11 @@
 ---
 title: "Fonte chaveada não liga: por onde começar o diagnóstico (sem trocar peça no achismo)"
-description: "Fonte chaveada não liga? Veja a ordem de diagnóstico que uso na bancada: fusível, ponte, capacitor do primário, partida do CI, chaveador e secundário — sem trocar peça no achismo."
+description: "Fonte chaveada não liga? Veja a ordem de diagnóstico que uso: fusível, ponte, capacitor do primário, partida do CI, chaveador e secundário — sem trocar peça no achismo."
 pubDate: 2026-12-14
 author: "Odirlei"
-category: "Eletrônica de Bancada"
+category: "Diagnóstico"
 readTime: "10 min de leitura"
-tags: ["fonte-chaveada", "diagnostico", "bancada"]
+tags: ["fonte-chaveada", "diagnostico"]
 cover: "/images/post01-capa-compartilhamento-1200x630.jpg"
 takeaways:
   - "Fusível queimado é sintoma: ache o curto (ponte, varistor, chaveador) antes de trocar e ligar."
@@ -13,7 +13,7 @@ takeaways:
   - "MOSFET queimado quase nunca morre sozinho: confira resistor de gate e snubber, ou ele queima de novo."
 ---
 
-Fonte chaveada morta não se resolve trocando peça no chute. Neste guia, a ordem de diagnóstico que uso há mais de 20 anos na bancada: classificar o sintoma, inspecionar, provar o primário, a partida, o chaveador e o secundário — com um caso real de motor de cama hospitalar e um checklist para deixar na bancada.
+Fonte chaveada morta não se resolve trocando peça no chute. Neste guia, a ordem de diagnóstico que uso há mais de 20 anos: classificar o sintoma, inspecionar, provar o primário, a partida, o chaveador e o secundário — com um caso real de motor de cama hospitalar e um checklist para deixar à mão.
 
 Vale para fonte de TV, monitor, equipamento hospitalar, carregador e fonte industrial. A topologia muda, mas os blocos são quase sempre os mesmos: entrada e filtro, retificação do primário, circuito de partida e controle, chaveador, transformador, retificação do secundário e realimentação.
 
@@ -21,7 +21,7 @@ Vale para fonte de TV, monitor, equipamento hospitalar, carregador e fonte indus
 
 Fonte chaveada não é placa de baixa tensão. O primário está ligado direto à rede elétrica, e o capacitor de filtro do primário pode ficar carregado com mais de `300 V` mesmo depois de tirar da tomada.
 
-Regras que eu não negocio na bancada:
+Regras que eu não negocio no serviço:
 
 - **Descarregue o capacitor do primário** com um resistor (nunca com chave de fenda em curto) e confirme com o multímetro que a tensão caiu.
 - **Meça o primário sempre em relação ao terra do primário** (o negativo do capacitor de filtro). Usar o GND do secundário como referência no primário dá leitura errada e pode destruir o instrumento — e machucar você.
@@ -48,15 +48,15 @@ Com a fonte desligada e o capacitor descarregado, olhe a placa com calma:
 - Capacitor eletrolítico **estufado, vazando ou com a base levantada** — principalmente os do secundário.
 - **Varistor** rachado ou escurecido (sinal de surto de rede).
 - Trilha rompida, solda fria ou componente com marca de aquecimento.
-- Cheiro de queimado localizado — o nariz também é instrumento de bancada.
+- Cheiro de queimado localizado — o nariz também é instrumento de diagnóstico.
 
 Quantas vezes, com uma simples inspeção visual, eu já vi capacitor estufado ou mesmo o varistor estourado. Realizando apenas a troca desses componentes, a fonte voltou a funcionar — e até hoje, uns 10 anos depois, o equipamento está lá, firme e forte. É por isso que eu nunca pulo esse passo: dois minutos olhando a placa já resolvem boa parte dos casos.
 
-A foto abaixo é da minha bancada: um motor de cama hospitalar que chegou morto, com o fusível queimado e um capacitor estufado visível na fonte. Antes de trocar qualquer peça, a inspeção já apontou onde começar o diagnóstico — o fusível queimado é o sintoma, e o próximo passo é provar, com medição, o que fez ele queimar.
+A foto abaixo é de um serviço meu: um motor de cama hospitalar que chegou morto, com o fusível queimado e um capacitor estufado visível na fonte. Antes de trocar qualquer peça, a inspeção já apontou onde começar o diagnóstico — o fusível queimado é o sintoma, e o próximo passo é provar, com medição, o que fez ele queimar.
 
-![Fonte chaveada de motor de cama hospitalar na bancada, com fusível F1 queimado e capacitor eletrolítico estufado marcados](/images/fonte-chaveada-motor-cama-fusivel-capacitor.jpg)
+![Fonte chaveada de motor de cama hospitalar, com fusível F1 queimado e capacitor eletrolítico estufado marcados](/images/fonte-chaveada-motor-cama-fusivel-capacitor.jpg)
 
-*Fonte chaveada de um motor de cama hospitalar: à esquerda, a entrada AC com o fusível F1 e os capacitores do primário; no centro, a fonte chaveada embutida; à direita, a saída DC que alimenta a placa de relés. Foto da bancada, 14/12/2026.*
+*Fonte chaveada de um motor de cama hospitalar: à esquerda, a entrada AC com o fusível F1 e os capacitores do primário; no centro, a fonte chaveada embutida; à direita, a saída DC que alimenta a placa de relés. Foto do serviço, 14/12/2026.*
 
 ## Passo 2 — Fusível queimado: não troque e ligue
 
@@ -101,7 +101,7 @@ Se o CI tem VCC e mesmo assim não há chaveamento, olhe o transistor chaveador:
 - **Resistor de gate** aberto ou alterado: o MOSFET novo vai trabalhar mal e queimar de novo.
 - **Circuito snubber** (diodo + resistor + capacitor que protege o chaveador): componente aberto ou alterado faz o MOSFET morrer em pouco tempo, às vezes na primeira energização.
 
-Regra de bancada: **MOSFET queimado quase nunca morre sozinho.** Antes de trocar, verifique gate e snubber. Senão você está comprando o mesmo defeito duas vezes.
+Regra prática: **MOSFET queimado quase nunca morre sozinho.** Antes de trocar, verifique gate e snubber. Senão você está comprando o mesmo defeito duas vezes.
 
 ## Passo 6 — Secundário: diodos, capacitores e a carga
 
@@ -119,7 +119,7 @@ Se a fonte parte, mas a tensão de saída está alta demais, baixa demais ou ins
 
 Aqui o sintoma ajuda: **tensão de saída subindo sem controle é defeito de feedback e é perigoso para a carga** — desligue e investigue antes de conectar qualquer placa cara na saída.
 
-## Resumo: a ordem que eu sigo na bancada
+## Resumo: a ordem que eu sigo
 
 1. Classifico o sintoma (morta, hiccup, cai com carga, fusível queima).
 2. Inspeção visual e descarga do capacitor do primário.
@@ -149,7 +149,7 @@ Nos próximos guias eu vou detalhar dois testes que aparecem o tempo todo neste 
 
 ---
 
-### Checklist rápido (para imprimir e deixar na bancada)
+### Checklist rápido (para imprimir e deixar à mão)
 
 - [ ] Sintoma classificado: morta / hiccup / cai com carga / fusível queima
 - [ ] Capacitor do primário descarregado e confirmado com multímetro
@@ -164,6 +164,6 @@ Nos próximos guias eu vou detalhar dois testes que aparecem o tempo todo neste 
 
 ---
 
-**Ferramenta de bancada:** antes de trocar um resistor de partida ou de gate, confira o valor e a potência com a [calculadora de resistores do Corrente de Ideias](/calculadoras/resistor) — código de cores e dissipação segura em segundos.
+**Ferramenta do técnico:** antes de trocar um resistor de partida ou de gate, confira o valor e a potência com a [calculadora de resistores do Corrente de Ideias](/calculadoras/resistor) — código de cores e dissipação segura em segundos.
 
-**Continue na bancada:** [Resistor queimado na placa: por que ele abre de novo se você só trocar o componente](/artigos/resistor-queimado-potencia) — o mesmo raciocínio vale para resistor de partida e de gate: trocar sem achar a causa é comprar o defeito de novo.
+**Continue lendo:** [Resistor queimado na placa: por que ele abre de novo se você só trocar o componente](/artigos/resistor-queimado-potencia) — o mesmo raciocínio vale para resistor de partida e de gate: trocar sem achar a causa é comprar o defeito de novo.

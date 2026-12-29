@@ -45,7 +45,7 @@ export async function GET(context: APIContext) {
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Corrente de Ideias</title>
-    <description>Eletrônica de bancada e áudio sem achismo: guias de diagnóstico, amplificadores, pedais e calculadoras, de técnico para técnico.</description>
+    <description>Diagnóstico eletrônico e áudio sem achismo: guias de manutenção, amplificadores, pedais e calculadoras, de técnico para técnico.</description>
     <link>${base}/</link>
     <language>pt-BR</language>
     <atom:link href="${base}/rss.xml" rel="self" type="application/rss+xml"/>

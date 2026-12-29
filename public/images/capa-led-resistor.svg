@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#0A1413"/>
+  <polyline points="0,560 150,560 180,500 330,500 360,560 510,560 540,500 690,500 720,560 870,560 900,500 1050,500 1080,560 1200,560" fill="none" stroke="#43C6A5" stroke-width="3" opacity="0.35"/>
+  <rect x="80" y="120" width="64" height="6" fill="#F0A92E"/>
+  <text x="80" y="180" font-family="Arial, Helvetica, sans-serif" font-size="26" letter-spacing="4" fill="#43C6A5">DIAGNÓSTICO</text>
+  <text x="80" y="250" font-family="Arial, Helvetica, sans-serif" font-size="60" font-weight="800" fill="#ffffff">Resistor limitador</text><text x="80" y="322" font-family="Arial, Helvetica, sans-serif" font-size="60" font-weight="800" fill="#ffffff">para LED</text>
+  <text x="80" y="500" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#94a3b8">Corrente de Ideias — sem achismo.</text>
+  <g stroke="#43C6A5" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M760 315 h60 l25-45 50 90 50-90 50 90 25-45 h40"/>
+    <path d="M1060 250 v130"/>
+    <path d="M1010 250 l50 65 -50 65 z" fill="#0A1413"/>
+  </g>
+  <g stroke="#F0A92E" stroke-width="8" fill="none" stroke-linecap="round">
+    <path d="M1040 200 l35-40"/><path d="M1085 215 l45-25"/>
+  </g>
+</svg>

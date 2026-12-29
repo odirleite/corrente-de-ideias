@@ -25,8 +25,9 @@ Consult these guides before working on related tasks:
 
 Qualquer IA ou pessoa escrevendo/revisando artigos em `src/content/artigos/` deve seguir:
 
-- **Voz:** português brasileiro, primeira pessoa do autor ("eu", "na minha bancada").
-  Instruções podem ir no imperativo; narração e regras de bancada, em primeira pessoa.
+- **Voz:** português brasileiro, primeira pessoa do autor ("eu", "na minha prática"). O autor não é técnico de
+  bancada: nada de posicionar o blog ou o autor como "de bancada". Instruções podem
+  ir no imperativo; narração e regras práticas, em primeira pessoa.
   Nunca inventar casos ou medições do autor — usar o marcador `[SUA EXPERIÊNCIA AQUI]`.
 - **Formatação:** listas com `-`; valores e grandezas em código com unidade separada por
   espaço (`12 V`, `0,44 W`); fórmulas em bloco `text`; links internos relativos

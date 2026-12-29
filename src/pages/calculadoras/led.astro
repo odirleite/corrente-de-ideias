@@ -9,7 +9,7 @@ import ResistorMotif from '../../components/ResistorMotif.astro';
 >
 	<div class="max-w-5xl mx-auto space-y-6">
 		<div class="space-y-2">
-			<p class="text-[11px] font-mono uppercase tracking-wider text-brandamber">Ferramenta de bancada</p>
+			<p class="text-[11px] font-mono uppercase tracking-wider text-brandamber">Ferramenta do técnico</p>
 			<h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Calculadora de resistor limitador para LED</h1>
 			<p class="text-slate-400 max-w-2xl text-sm sm:text-base leading-relaxed">Dimensione o resistor em série para um ou mais LEDs, encontre o valor comercial E24 mais próximo e evite superaquecimento na placa.</p>
 		</div>
@@ -103,10 +103,10 @@ import ResistorMotif from '../../components/ResistorMotif.astro';
 				<ResistorMotif class="w-32 shrink-0 hidden sm:block" />
 				<div>
 					<h2 class="text-lg font-semibold text-slate-200 mb-2">Por que ligar vários LEDs em paralelo com um único resistor queima o circuito?</h2>
-					<p class="text-slate-400 text-sm leading-relaxed mb-4">Na bancada, economizar resistores compartilhando um único limitador causa fuga térmica e queima em efeito dominó. Veja como dimensionar LEDs em 5 V, 12 V e 24 V.</p>
+					<p class="text-slate-400 text-sm leading-relaxed mb-4">Na prática, economizar resistores compartilhando um único limitador causa fuga térmica e queima em efeito dominó. Veja como dimensionar LEDs em 5 V, 12 V e 24 V.</p>
 					<div class="flex flex-wrap gap-4">
 						<a href="/artigos/resistor-limitador-led-bancada" class="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline">
-							Ler o guia completo de LEDs na bancada
+							Ler o guia completo de LEDs
 							<span aria-hidden="true">→</span>
 						</a>
 						<a href="/calculadoras/resistor" class="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-400 hover:text-white transition">
@@ -235,7 +235,7 @@ import ResistorMotif from '../../components/ResistorMotif.astro';
 			if (recommended !== undefined && recommended <= 0.25) {
 				setAlert('bg-emerald-950/40 border-emerald-800 text-emerald-400', 'Operação segura', `Dissipação real de ${formatPower(powerW)}. Use um resistor de ${formatOhms(stdOhms)} de pelo menos ${recLabel} — folga térmica de 2× garantida.`, '✓');
 			} else if (recommended !== undefined && recommended <= 1) {
-				setAlert('bg-amber-950/40 border-amber-800 text-amber-400', `Atenção: use resistor de ${recLabel}`, `Dissipação de ${formatPower(powerW)}. Aplicando a margem de bancada de 2×, instale ${formatOhms(stdOhms)} de ${recLabel} ou mais para não escurecer a placa.`, '⚠');
+				setAlert('bg-amber-950/40 border-amber-800 text-amber-400', `Atenção: use resistor de ${recLabel}`, `Dissipação de ${formatPower(powerW)}. Aplicando a margem de segurança de 2×, instale ${formatOhms(stdOhms)} de ${recLabel} ou mais para não escurecer a placa.`, '⚠');
 			} else {
 				setAlert('bg-red-950/40 border-red-800 text-red-400', 'Alta dissipação térmica', `O resistor vai dissipar ${formatPower(powerW)}. Use componente de potência de ${recLabel} ou associe mais LEDs em série para aproveitar a tensão.`, '⚠');
 			}

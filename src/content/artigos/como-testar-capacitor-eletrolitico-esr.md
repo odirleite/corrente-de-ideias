@@ -1,11 +1,12 @@
 ---
 title: "Como testar capacitor eletrolítico de verdade: capacitância não conta a história toda"
-description: "Capacitor com capacitância aparentemente boa pode estar seco: entenda o ESR, os sintomas na placa e a ordem de teste que uso na bancada para condenar ou absolver um eletrolítico — sem trocar peça no achismo."
+description: "Capacitor com capacitância aparentemente boa pode estar seco: entenda o ESR, os sintomas na placa e a ordem de teste que uso para condenar ou absolver um eletrolítico — sem trocar peça no achismo."
 pubDate: 2026-12-29
-category: "Eletrônica de Bancada"
+category: "Diagnóstico"
 readTime: "7 min de leitura"
 author: "Odirlei"
-tags: ["capacitor-eletrolitico", "esr", "diagnostico", "bancada"]
+tags: ["capacitor-eletrolitico", "esr", "diagnostico"]
+cover: "/images/capa-capacitor-esr.svg"
 takeaways:
   - "Capacitância dentro da tolerância não absolve: capacitor seco mede µF quase normal com ESR alto demais."
   - "Não existe número universal de ESR bom: julgue pelo datasheet da série ou comparando com um capacitor novo idêntico."
@@ -14,7 +15,7 @@ takeaways:
 
 Tem um teste que engana muito técnico: o capacitor de 1000 µF mede 980 µF no multímetro, o técnico declara “está bom” — e a fonte continua caindo quando a carga entra. O capacitor não estava bom. Ele estava **seco**: a capacitância quase normal, mas o ESR (*Equivalent Series Resistance*, a resistência série equivalente — a resistência interna do capacitor) alto demais para o trabalho que ele faz na placa.
 
-Neste guia eu mostro como eu separo capacitor bom de capacitor condenado na bancada: inspeção, capacitância, ESR e a prova final no circuito. É o complemento direto do diagnóstico de fonte chaveada: lá, capacitor de saída seco é um dos defeitos que mais aparecem.
+Neste guia eu mostro como eu separo capacitor bom de capacitor condenado: inspeção, capacitância, ESR e a prova final no circuito. É o complemento direto do diagnóstico de fonte chaveada: lá, capacitor de saída seco é um dos defeitos que mais aparecem.
 
 ## O que é ESR, sem enrolação
 
@@ -117,7 +118,7 @@ Este guia nasceu do passo 6 do meu diagnóstico de fonte chaveada — se a sua f
 
 Antes de trocar qualquer resistor de partida ou de gate que você encontrar no caminho, confira valor e potência na [calculadora de resistores](/calculadoras/resistor) — e se o resistor estiver carbonizado, o guia [Resistor queimado na placa](/artigos/resistor-queimado-potencia) mostra como achar quem matou ele.
 
-### Checklist rápido (para imprimir e deixar na bancada)
+### Checklist rápido (para imprimir e deixar à mão)
 
 - [ ] Capacitor descarregado e confirmado com multímetro
 - [ ] Inspeção visual: estufado, vazamento, base levantada, aquecimento
